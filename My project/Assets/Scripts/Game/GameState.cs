@@ -29,6 +29,15 @@ public class GameState : ScriptableObject
     {
         eventStates[eventID] = true;
     }
+
+    public void UpdateEventState(EventType eventType, string eventID)
+    {
+        var key = (eventType, eventID);
+        if (eventStates.ContainsKey(key))
+        {
+            eventStates[key] = true;
+        }
+    }
     
     public bool HasHappened((EventType,string) id) => eventStates[id];
 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 91e1de5fb74cb5644b191984f9bc19a1
+guid: 842a06a5e06eac04ea1ac9e67dbe4f17
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7831842161320249030
-    second: wealth_0
+      213: 371953474315716706
+    second: influence_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: wealth_0
+      name: influence_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 444
-        height: 444
+        x: 17
+        y: 9
+        width: 524
+        height: 543
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6c6cb6a63fa40bc60800000000000000
-      internalID: 7831842161320249030
+      spriteID: 2688f85d6b1792500800000000000000
+      internalID: 371953474315716706
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      wealth_0: 7831842161320249030
+      influence_0: 371953474315716706
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

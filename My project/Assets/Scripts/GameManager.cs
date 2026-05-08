@@ -83,6 +83,12 @@ public class GameManager : MonoBehaviour
 
     private void UnlockAllJournalEntries()
     {
+        var ids = journalManager.JournalEntries;
+        ids.ForEach(s =>
+        {
+            gameState.UpdateEventState(EventType.Journal, s);
+        });
+        
         journalManager.UnlockJournal();
     }
 

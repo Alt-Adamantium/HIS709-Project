@@ -29,6 +29,7 @@ public class JournalManager : MonoBehaviour
     private EventAttributesData eventAttributesData;
     
     private List<JournalEntry> journalEntries;
+    public List<string> JournalEntries => journalEntries.Select(e => e.entry_id).ToList();
     private List<CharacterEntry> characterEntries = new();
     private List<EventEntry> eventEntries = new();
     private List<ConceptEntry> conceptEntries = new();
