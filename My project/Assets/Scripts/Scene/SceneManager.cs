@@ -14,7 +14,7 @@ public class SceneManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        sceneData = YamlUtils.LoadDatabase<SceneData>(SCENE_DATA_PATH).scenes;
+        sceneData = YamlUtils.LoadDatabase<List<Scene>>(SCENE_DATA_PATH);
     }
 
     public List<Scene> GetSceneData()

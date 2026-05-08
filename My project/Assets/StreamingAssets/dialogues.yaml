@@ -1,540 +1,536 @@
-#
-# 
-#
 
-dialogue_nodes:
 # Versailles Entrace
-  - id: "scene01_001"
-    character_id: "guard1" # Palace Guard
-    text: "State your business, citizen. The Palace is not expecting visitors at this time."
-    responses:
-      - id: "r01_001"
-        text: "[Hand the Brevet over to the guard]"
-        next_node_id: "scene01_002"
-  - id: "scene01_002"
-    character_id: "guard1"
-    text: "He looks at you with concern"
-    next_node_id: "scene01_003"
-    auto_advance_delay: 3.0
-  - id: "scene01_003"
-    character_id: "guard1"
-    text: "Come with me, monsieur le comte."
-    responses:
-      - id: "r01_002"
-        text: "Follow the Guard"
-        next_node_id: "s00_000"
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene02"
+- id: "scene01_001"
+  character_id: "guard1" # Palace Guard
+  text: "State your business, citizen. The Palace is not expecting visitors at this time."
+  responses:
+    - id: "r01_001"
+      text: "[Hand the Brevet over to the guard]"
+      next_node_id: "scene01_002"
+- id: "scene01_002"
+  character_id: "guard1"
+  text: "He looks at you with concern"
+  next_node_id: "scene01_003"
+  auto_advance_delay: 3.0
+- id: "scene01_003"
+  character_id: "guard1"
+  text: "Come with me, monsieur le comte."
+  responses:
+    - id: "r01_002"
+      text: "Follow the Guard"
+      next_node_id: "s00_000"
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene02"
 # Outside the King's Bedchamber
-  - id: "scene02_001" 
-    character_id: "bontemps" # Bontemps
-    text: "What is the meaning of this intrusion? Are you not aware that His Majesty is making himself ready?"
-    next_node_id: "scene02_002"
-    auto_advance_delay: 2.0
-  - id: "scene02_002"
-    character_id: "guard1"
-    text: "Governor, this nobleman presented a permittance of attendance to this morning’s Grand Levée."
-    next_node_id: "scene02_003"
-    auto_advance_delay: 2.0
-    triggers_game_events:
-      - game_event_type: "Journal"
-        game_event_id: "j01_001"
-  - id: "scene02_003"
-    character_id: "bontemps"
-    text: "The Governor reads the Brevet and inspects his watch."
-    next_node_id: "scene02_004"
-    auto_advance_delay: 2.0
-  - id: "scene02_004"
-    character_id: "bontemps"
-    text: "It is 30 minutes after 9 o’clock. The Grand Levée began at 8am. What do you have to say for yourself comte de Marvejols?"
-    responses:
-      - id: "r02_001"
-        text: "Forgive me, Monsieur Bontemps. My carriage had trouble on the road this morning, which delayed my arrival considerably."
-        next_node_id: "scene02_005"
-      - id: "r02_002"
-        text: "I understand there is no excuse for tardiness, Monsieur Bontemps. Please, relay my apologies to the King."
-        next_node_id: "scene02_006"
-        triggers_game_events:
-          - game_event_type: "Response"
-            game_event_id: "r02_002"
-  - id: "scene02_005"
-    character_id: "bontemps"
-    text: "It may have been better for you to take up residence in the village for the evening and send a messenger to inform of your delay. Impunctuality and excuses have no place here, and the same can be said for the man who practices these impolite behaviours."
-    responses:
-      - id: "r02_004"
-        text: "I have travelled a great distance, Monsieur. I hope it has not gone to waste."
-        next_node_id: "scene02_008"
-        # trigger loss of influence
-  - id: "scene02_006"
-    character_id: "bontemps"
-    text: "[He stares at you inquisitively]"
-    next_node_id: "scene02_007"
-    auto_advance_delay: 2.5
-  - id: "scene02_007"
-    character_id: "bontemps"
-    text: "We are in agreement on that point, comte. Nonetheless, I fear your appearance now would only cause a stir. You may wait with the other courtiers in the Hall of Mirrors for the King’s procession at 10am."
-    responses:
-      - id: "r02_003"
-        text: "Thank you, Monsieur Bontemps."
-        next_node_id: "s00_000" # End conversation
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene03"
-  - id: "scene02_008"
-    character_id: "bontemps"
-    text: "..."
-    next_node_id: "scene02_009"
-    auto_advance_delay: 5
-  - id: "scene02_009"
-    character_id: "bontemps"
-    text: "Go and await the King in the Hall of Mirrors, Monsieur le comte."
-    next_node_id: "s00_001" # ends dialogue without response.
-    auto_advance_delay: 2
-    triggers_game_events:
-      - game_event_type: "Scene"
-        game_event_id: "scene03"
+- id: "scene02_001" 
+  character_id: "bontemps" # Bontemps
+  text: "What is the meaning of this intrusion? Are you not aware that His Majesty is making himself ready?"
+  next_node_id: "scene02_002"
+  auto_advance_delay: 2.0
+- id: "scene02_002"
+  character_id: "guard1"
+  text: "Governor, this nobleman presented a permittance of attendance to this morning’s Grand Levée."
+  next_node_id: "scene02_003"
+  auto_advance_delay: 2.0
+  triggers_game_events:
+    - game_event_type: "Journal"
+      game_event_id: "j01_001"
+- id: "scene02_003"
+  character_id: "bontemps"
+  text: "The Governor reads the Brevet and inspects his watch."
+  next_node_id: "scene02_004"
+  auto_advance_delay: 2.0
+- id: "scene02_004"
+  character_id: "bontemps"
+  text: "It is 30 minutes after 9 o’clock. The Grand Levée began at 8am. What do you have to say for yourself comte de Marvejols?"
+  responses:
+    - id: "r02_001"
+      text: "Forgive me, Monsieur Bontemps. My carriage had trouble on the road this morning, which delayed my arrival considerably."
+      next_node_id: "scene02_005"
+    - id: "r02_002"
+      text: "I understand there is no excuse for tardiness, Monsieur Bontemps. Please, relay my apologies to the King."
+      next_node_id: "scene02_006"
+      triggers_game_events:
+        - game_event_type: "Response"
+          game_event_id: "r02_002"
+- id: "scene02_005"
+  character_id: "bontemps"
+  text: "It may have been better for you to take up residence in the village for the evening and send a messenger to inform of your delay. Impunctuality and excuses have no place here, and the same can be said for the man who practices these impolite behaviours."
+  responses:
+    - id: "r02_004"
+      text: "I have travelled a great distance, Monsieur. I hope it has not gone to waste."
+      next_node_id: "scene02_008"
+      # trigger loss of influence
+- id: "scene02_006"
+  character_id: "bontemps"
+  text: "[He stares at you inquisitively]"
+  next_node_id: "scene02_007"
+  auto_advance_delay: 2.5
+- id: "scene02_007"
+  character_id: "bontemps"
+  text: "We are in agreement on that point, comte. Nonetheless, I fear your appearance now would only cause a stir. You may wait with the other courtiers in the Hall of Mirrors for the King’s procession at 10am."
+  responses:
+    - id: "r02_003"
+      text: "Thank you, Monsieur Bontemps."
+      next_node_id: "s00_000" # End conversation
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene03"
+- id: "scene02_008"
+  character_id: "bontemps"
+  text: "..."
+  next_node_id: "scene02_009"
+  auto_advance_delay: 5
+- id: "scene02_009"
+  character_id: "bontemps"
+  text: "Go and await the King in the Hall of Mirrors, Monsieur le comte."
+  next_node_id: "s00_001" # ends dialogue without response.
+  auto_advance_delay: 2
+  triggers_game_events:
+    - game_event_type: "Scene"
+      game_event_id: "scene03"
 # Scene 03 - The Hall of Mirrors
-  - id: "scene03_001"
-    character_id: "bontemps"
-    text: "Sire, this is the audacious and belated comte de Marvejols."
-    next_node_id: "scene03_002"
-    auto_advance_delay: 2
-  - id: "scene03_002"
-    character_id: "louis"
-    text: "His eyes do not even gaze in your direction."
-    next_node_id: "scene03_003"
-    triggers_game_events:
-      - game_event_type: "Influence"
-        game_event_id: "influence_sub_king1"
-    auto_advance_delay: 2
-  - id: "scene03_001_alt"
-    character_id: "bontemps"
-    text: "Sire, this is the comte de Marvejols, who was delayed by misfortune this morning."
-    next_node_id: "scene03_002_alt"
-    auto_advance_delay: 2
-  - id: "scene03_002_alt"
-    character_id: "louis"
-    text: "He nods at you."
-    next_node_id: "scene03_003"
-    auto_advance_delay: 2
-    triggers_game_events:
-      - game_event_type: "Influence"
-        game_event_id: "influence_sub_king2"
-  - id: "scene03_003"
-    character_id: "courtiers"
-    text: "You hear the faint whispers of courtiers close by and far away."
-    next_node_id: "scene03_004"
-    auto_advance_delay: 2
-    triggers_game_events:
-      - game_event_type: "Journal"
-        game_event_id: "j01_002"
-  - id: "scene03_004"
-    character_id: "cc"
-    text: "Your first day at court and already your reputation is hanging on by a thread."
-    next_node_id: "scene03_005"
-    auto_advance_delay: 2
-  - id: "scene03_005"
-    character_id: "cc"
-    text: "I assume if you were late to arrive, you must have had time to consider your position, and how best to salvage it?"
-    responses:
-      - id: "r03_001"
-        text: "My position?"
-        next_node_id: "scene03_006"
-  - id: "scene03_006"
-    character_id: "cc"
-    text: "They scoff at your remark. This is Versailles, not a provincial chateau. Reputation is everything here, and without it… well, your presence here is wasted."
-    next_node_id: "scene03_007"
-    auto_advance_delay: 2
-  - id: "scene03_007"
-    character_id: "cc"
-    text: "Being granted permission to attend the King’s Grand Levée is an honour, especially for a provincial like yourself. To show up late is worse than not showing up at all!"
-    responses:
-      - id: "r03_002"
-        text: "How did you know I had a Brevet granting my attendance at court? I have only arrived."
-        next_node_id: "scene03_008"
-  - id: "scene03_008"
-    character_id: "cc"
-    text: "They chuckle quietly. Soon enough, you will catch on to the gossip and intrigue of the court. But for now, allow me to introduce myself."
-    responses:
-      - id: "r03_003"
-        text: "What must I do to restore my reputation?"
-        next_node_id: "scene03_009"
-  - id: "scene03_009"
-    character_id: "cc"
-    text: "There are many ways to climb the ladder here. It all depends on what you observe with your eyes and ears."
-    next_node_id: "scene03_010"
-    auto_advance_delay: 2
-  - id: "scene03_010"
-    character_id: "cc"
-    text: "The Comte de Pontchartrain, for instance, has been struggling to finance the war and the rising price of bread. I am certain he would look favourably upon any noble who committed their private fortunes to the war effort."
-    next_node_id: "scene03_011"
-    auto_advance_delay: 5
-    triggers_game_events:
-      - game_event_type: "Journal"
-        game_event_id: "j03_002"
-      - game_event_type: "Journal"
-        game_event_id: "j03_001"
-  - id: "scene03_011"
-    character_id: "cc"
-    text: "I also understand that Monsieur, the Duc de Orléans, is planning to speak to the King today on behalf of the exiled Madame de Polignac. Since he seems to be in such a favourable mood, perhaps one could offer their services to work their way into his good esteem. He will be walking around Trianon."
-    next_node_id: "scene03_012"
-    auto_advance_delay: 5
-    triggers_game_events:
-      - game_event_type: "Journal"
-        game_event_id: "j02_001"
-  - id: "scene03_012"
-    character_id: "cc"
-    text: "There are a few hours before the King’s dinner at 1pm. It would be wise to spend it to your advantage, or else make preparations to return to the backwater of Marvejols."
-    responses:
-      - id: "r03_004"
-        text: "I will speak with the Comte de Pontchartrain."
-        next_node_id: "s00_000"
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene04"
-      - id: "r03_005"
-        text: "I will find Monsieur in the gardens."
-        next_node_id: "s00_000"
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene05"
+- id: "scene03_001"
+  character_id: "bontemps"
+  text: "Sire, this is the audacious and belated comte de Marvejols."
+  next_node_id: "scene03_002"
+  auto_advance_delay: 2
+- id: "scene03_002"
+  character_id: "louis"
+  text: "His eyes do not even gaze in your direction."
+  next_node_id: "scene03_003"
+  triggers_game_events:
+    - game_event_type: "Influence"
+      game_event_id: "influence_sub_king1"
+  auto_advance_delay: 2
+- id: "scene03_001_alt"
+  character_id: "bontemps"
+  text: "Sire, this is the comte de Marvejols, who was delayed by misfortune this morning."
+  next_node_id: "scene03_002_alt"
+  auto_advance_delay: 2
+- id: "scene03_002_alt"
+  character_id: "louis"
+  text: "He nods at you."
+  next_node_id: "scene03_003"
+  auto_advance_delay: 2
+  triggers_game_events:
+    - game_event_type: "Influence"
+      game_event_id: "influence_sub_king2"
+- id: "scene03_003"
+  character_id: "courtiers"
+  text: "You hear the faint whispers of courtiers close by and far away."
+  next_node_id: "scene03_004"
+  auto_advance_delay: 2
+  triggers_game_events:
+    - game_event_type: "Journal"
+      game_event_id: "j01_002"
+- id: "scene03_004"
+  character_id: "cc"
+  text: "Your first day at court and already your reputation is hanging on by a thread."
+  next_node_id: "scene03_005"
+  auto_advance_delay: 2
+- id: "scene03_005"
+  character_id: "cc"
+  text: "I assume if you were late to arrive, you must have had time to consider your position, and how best to salvage it?"
+  responses:
+    - id: "r03_001"
+      text: "My position?"
+      next_node_id: "scene03_006"
+- id: "scene03_006"
+  character_id: "cc"
+  text: "They scoff at your remark. This is Versailles, not a provincial chateau. Reputation is everything here, and without it… well, your presence here is wasted."
+  next_node_id: "scene03_007"
+  auto_advance_delay: 2
+- id: "scene03_007"
+  character_id: "cc"
+  text: "Being granted permission to attend the King’s Grand Levée is an honour, especially for a provincial like yourself. To show up late is worse than not showing up at all!"
+  responses:
+    - id: "r03_002"
+      text: "How did you know I had a Brevet granting my attendance at court? I have only arrived."
+      next_node_id: "scene03_008"
+- id: "scene03_008"
+  character_id: "cc"
+  text: "They chuckle quietly. Soon enough, you will catch on to the gossip and intrigue of the court. But for now, allow me to introduce myself."
+  responses:
+    - id: "r03_003"
+      text: "What must I do to restore my reputation?"
+      next_node_id: "scene03_009"
+- id: "scene03_009"
+  character_id: "cc"
+  text: "There are many ways to climb the ladder here. It all depends on what you observe with your eyes and ears."
+  next_node_id: "scene03_010"
+  auto_advance_delay: 2
+- id: "scene03_010"
+  character_id: "cc"
+  text: "The Comte de Pontchartrain, for instance, has been struggling to finance the war and the rising price of bread. I am certain he would look favourably upon any noble who committed their private fortunes to the war effort."
+  next_node_id: "scene03_011"
+  auto_advance_delay: 5
+  triggers_game_events:
+    - game_event_type: "Journal"
+      game_event_id: "j03_002"
+    - game_event_type: "Journal"
+      game_event_id: "j03_001"
+- id: "scene03_011"
+  character_id: "cc"
+  text: "I also understand that Monsieur, the Duc de Orléans, is planning to speak to the King today on behalf of the exiled Madame de Polignac. Since he seems to be in such a favourable mood, perhaps one could offer their services to work their way into his good esteem. He will be walking around Trianon."
+  next_node_id: "scene03_012"
+  auto_advance_delay: 5
+  triggers_game_events:
+    - game_event_type: "Journal"
+      game_event_id: "j02_001"
+- id: "scene03_012"
+  character_id: "cc"
+  text: "There are a few hours before the King’s dinner at 1pm. It would be wise to spend it to your advantage, or else make preparations to return to the backwater of Marvejols."
+  responses:
+    - id: "r03_004"
+      text: "I will speak with the Comte de Pontchartrain."
+      next_node_id: "s00_000"
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene04"
+    - id: "r03_005"
+      text: "I will find Monsieur in the gardens."
+      next_node_id: "s00_000"
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene05"
 # Scene 04 - Pontchartrain's Office
-  - id: "scene04_001"
-    character_id: "pontchartrain"
-    text: "I am not currently open to appointments from non-entities. How did you get in here?"
-    responses:
-      - id: "r04_001"
-        text: "I walked in."
-        next_node_id: "scene04_002"
-  - id: "scene04_002"
-    character_id: "pontchartrain"
-    text: "I see. I must find a new secretary. What do you want?"
-    responses:
-      - id: "r04_002"
-        text: "I wanted to pledge my financial support to the war."
-        next_node_id: "scene04_003"
-  - id: "scene04_003"
-    character_id: "pontchartrain"
-    text: "Smiling. Oh really, how much would you like to contribute?"
-    responses: # wealth triggers, influence triggers
-      - id: "r04_003"
-        text: "A small sum."
-        next_node_id: "scene04_004"
-        triggers_game_events:
-          - game_event_type: "Influence"
-            game_event_id: "influence_add_02"
-          - game_event_type: "Wealth"
-            game_event_id: "wealth_sub_02"
-      - id: "r04_004"
-        text: "A large sum."
-        next_node_id: "scene04_004"
-        triggers_game_events:
-          - game_event_type: "Influence"
-            game_event_id: "influence_add_03"
-          - game_event_type: "Wealth"
-            game_event_id: "wealth_sub_03"
-  - id: "scene04_004"
-    character_id: "pontchartrain"
-    text: "The Controller-General of Finance thanks you for your pledge. If only more nobles were like you, then perhaps we could make alleviate the inflating price of bread."
-    responses:
-      - id: "r04_005" # trigger NYW event
-        text: "The price of bread?"
-        next_node_id: "scene04_005"
-  - id: "scene04_005"
-    character_id: "pontchartrain"
-    text: "Yes. You’ve obviously felt the sting of the recent famine on your finances? Well, the common peasant feels it a hundredfold. A conversation for another day perhaps."
-    responses:
-      - id: "r04_006"
-        text: "Agreed. I must depart now."
-        next_node_id: "s00_000"
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene06"
-    triggers_game_events:
-      - game_event_type: "Journal"
-        game_event_id: "j03_003"
+- id: "scene04_001"
+  character_id: "pontchartrain"
+  text: "I am not currently open to appointments from non-entities. How did you get in here?"
+  responses:
+    - id: "r04_001"
+      text: "I walked in."
+      next_node_id: "scene04_002"
+- id: "scene04_002"
+  character_id: "pontchartrain"
+  text: "I see. I must find a new secretary. What do you want?"
+  responses:
+    - id: "r04_002"
+      text: "I wanted to pledge my financial support to the war."
+      next_node_id: "scene04_003"
+- id: "scene04_003"
+  character_id: "pontchartrain"
+  text: "Smiling. Oh really, how much would you like to contribute?"
+  responses: # wealth triggers, influence triggers
+    - id: "r04_003"
+      text: "A small sum."
+      next_node_id: "scene04_004"
+      triggers_game_events:
+        - game_event_type: "Influence"
+          game_event_id: "influence_add_02"
+        - game_event_type: "Wealth"
+          game_event_id: "wealth_sub_02"
+    - id: "r04_004"
+      text: "A large sum."
+      next_node_id: "scene04_004"
+      triggers_game_events:
+        - game_event_type: "Influence"
+          game_event_id: "influence_add_03"
+        - game_event_type: "Wealth"
+          game_event_id: "wealth_sub_03"
+- id: "scene04_004"
+  character_id: "pontchartrain"
+  text: "The Controller-General of Finance thanks you for your pledge. If only more nobles were like you, then perhaps we could make alleviate the inflating price of bread."
+  responses:
+    - id: "r04_005" # trigger NYW event
+      text: "The price of bread?"
+      next_node_id: "scene04_005"
+- id: "scene04_005"
+  character_id: "pontchartrain"
+  text: "Yes. You’ve obviously felt the sting of the recent famine on your finances? Well, the common peasant feels it a hundredfold. A conversation for another day perhaps."
+  responses:
+    - id: "r04_006"
+      text: "Agreed. I must depart now."
+      next_node_id: "s00_000"
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene06"
+  triggers_game_events:
+    - game_event_type: "Journal"
+      game_event_id: "j03_003"
 # Scene 05 - Trianon Gardens
-  - id: "scene05_001"
-    character_id: "philippe"
-    text: "Father, I must insist on the full amount."
-    next_node_id: "scene05_002"
-    auto_advance_delay: 2
-  - id: "scene05_002"
-    character_id: "monsieur"
-    text: "Absolutely not. The family fortune is not to be wasted on pointless scruples."
-    next_node_id: "scene05_003"
-    auto_advance_delay: 2
-  - id: "scene05_003"
-    character_id: "philippe"
-    text: "A new hunting rifle is but a dip in the ocean of our wealth."
-    next_node_id: "scene05_004"
-    auto_advance_delay: 2
-  - id: "scene05_004"
-    character_id: "monsieur"
-    text: "There are more important things to concern our finances with."
-    responses: # wealth and influence triggers
-      - id: "r05_001"
-        text: "I agree with Monsieur, young Philippe. A rifle performs the same function with or without engraved sapphires."
-        next_node_id: "scene05_005"
-      - id: "r05_002"
-        text: "I agree with Philippe, Monsieur. One can never turn away a chance to display their power in this environment."
-        next_node_id: "scene05_008"
-        triggers_game_events:
-          - game_event_type: "Influence"
-            game_event_id: "influence_add_05"
-  - id: "scene05_005"
-    character_id: "monsieur"
-    text: "Two-to-one, Philippe, even if one of those votes is a nobody."
-    next_node_id: "scene05_006"
-    auto_advance_delay: 2
-  - id: "scene05_006"
-    character_id: "philippe"
-    text: "This conversation is not over, father. He leaves." # journal event
-    next_node_id: "scene05_007"
-    auto_advance_delay: 2
-  - id: "scene05_007"
-    character_id: "monsieur"
-    text: "I thank you for your input , Comte. To scorn young Philippe, here is a small sum for your rhetoric."
-    responses:
-      - id: "r05_003" # trigger scene change
-        text: "Thank you Monsieur. I must depart."
-        next_node_id: "s00_000"
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene06"
-    triggers_game_events:
-      - game_event_type: "Influence"
-        game_event_id: "influence_add_scene05_007"
-      - game_event_type: "Wealth"
-        game_event_id: "wealth_add_scene05_007"
-  - id: "scene05_008"
-    character_id: "monsieur"
-    text: "The Comte who could not arrive to my brother’s Levée on time is lecturing me on displays of power? Who let you through the gates?"
-    next_node_id: "scene05_009"
-    auto_advance_delay: 2
-  - id: "scene05_009"
-    character_id: "philippe"
-    text: "He laughs. This Comte is a quick learner, father. I shall send you the receipt for the rifle in due course."
-    next_node_id: "s00_001"
-    auto_advance_delay: 2
-    triggers_game_events:
-      - game_event_type: "Scene"
-        game_event_id: "scene06"
+- id: "scene05_001"
+  character_id: "philippe"
+  text: "Father, I must insist on the full amount."
+  next_node_id: "scene05_002"
+  auto_advance_delay: 2
+- id: "scene05_002"
+  character_id: "monsieur"
+  text: "Absolutely not. The family fortune is not to be wasted on pointless scruples."
+  next_node_id: "scene05_003"
+  auto_advance_delay: 2
+- id: "scene05_003"
+  character_id: "philippe"
+  text: "A new hunting rifle is but a dip in the ocean of our wealth."
+  next_node_id: "scene05_004"
+  auto_advance_delay: 2
+- id: "scene05_004"
+  character_id: "monsieur"
+  text: "There are more important things to concern our finances with."
+  responses: # wealth and influence triggers
+    - id: "r05_001"
+      text: "I agree with Monsieur, young Philippe. A rifle performs the same function with or without engraved sapphires."
+      next_node_id: "scene05_005"
+    - id: "r05_002"
+      text: "I agree with Philippe, Monsieur. One can never turn away a chance to display their power in this environment."
+      next_node_id: "scene05_008"
+      triggers_game_events:
+        - game_event_type: "Influence"
+          game_event_id: "influence_add_05"
+- id: "scene05_005"
+  character_id: "monsieur"
+  text: "Two-to-one, Philippe, even if one of those votes is a nobody."
+  next_node_id: "scene05_006"
+  auto_advance_delay: 2
+- id: "scene05_006"
+  character_id: "philippe"
+  text: "This conversation is not over, father. He leaves." # journal event
+  next_node_id: "scene05_007"
+  auto_advance_delay: 2
+- id: "scene05_007"
+  character_id: "monsieur"
+  text: "I thank you for your input , Comte. To scorn young Philippe, here is a small sum for your rhetoric."
+  responses:
+    - id: "r05_003" # trigger scene change
+      text: "Thank you Monsieur. I must depart."
+      next_node_id: "s00_000"
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene06"
+  triggers_game_events:
+    - game_event_type: "Influence"
+      game_event_id: "influence_add_scene05_007"
+    - game_event_type: "Wealth"
+      game_event_id: "wealth_add_scene05_007"
+- id: "scene05_008"
+  character_id: "monsieur"
+  text: "The Comte who could not arrive to my brother’s Levée on time is lecturing me on displays of power? Who let you through the gates?"
+  next_node_id: "scene05_009"
+  auto_advance_delay: 2
+- id: "scene05_009"
+  character_id: "philippe"
+  text: "He laughs. This Comte is a quick learner, father. I shall send you the receipt for the rifle in due course."
+  next_node_id: "s00_001"
+  auto_advance_delay: 2
+  triggers_game_events:
+    - game_event_type: "Scene"
+      game_event_id: "scene06"
 # Scene 6: The King's Dinner
-  - id: "scene06_001"
-    character_id: "cc"
-    text: "I hear you are making a stir already, Comte."
-    responses:
-      - id: "r06_001"
-        text: "The advice was well placed, friend."
-        next_node_id: "scene06_002"
-  - id: "scene06_002"
-    character_id: "cc"
-    text: "Indeed it was. I would now advise you to speak to Dangeau. A manic fellow, to be sure. But his proximity to the King might yield some positive leads on your next move."
-    responses:
-      - id: "r06_002"
-        text: "Thank you."
-        next_node_id: "scene06_003"
-  - id: "scene06_003"
-    character_id: "dangeau"
-    text: "What can I help you with, monsieur le Comte?"
-    responses:
-      - id: "r06_003"
-        text: "I wish to improve my standing with the King."
-        next_node_id: "scene06_004"
-    triggers_game_events:
-      - game_event_type: "Journal"
-        game_event_id: "j01_005"
-  - id: "scene06_004"
-    character_id: "dangeau"
-    text: "He looks you up and down. One suggestion would be to acquire a new set of clothing to replace those provincial rags."
-    next_node_id: "scene06_005"
-    auto_advance_delay: 4
-  - id: "scene06_005"
-    character_id: "dangeau"
-    text: "He contemplates for a moment. It is risky, but the King will depart for Meudon after Dinner. He will likely not return until this evening. You could visit Madame de Maintenon in her salon this afternoon. If she speaks favourably of you to the King, your position will be secure for now."
-    next_node_id: "scene06_006"
-    auto_advance_delay: 6
-  - id: "scene06_006"
-    character_id: "dangeau"
-    text: "But be warned, earning her ire will see you removed from the court before the King has a chance to have another look at you."
-    responses:
-      - id: "r06_004"
-        text: "I will travel into town to speak with the local tailor."
-        next_node_id: "s00_000"
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene07"
-      - id: "r06_005"
-        text: "I shall pay a visit to Madame de Maintenon in her salon."
-        next_node_id: "s00_000"
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene08"
-    
-  # Scene 7: The Tailor of Versailles
-  - id: "scene07_001"
-    character_id: "tailor"
-    text: "This store is a provider to the nobility. I assume you have the necessary funds? (1000)"
-    responses:
-      - id: "r07_001"
-        text: "I do."
-        next_node_id: "scene07_002"
-        requirements:
-          - requirement_type: "Wealth"
-            requirement_operation: "GreaterThan"
-            requirement_value: 1000
-      - id: "r07_002"
-        text: "I do not."
-        next_node_id: "scene07_005"
-  - id: "scene07_002"
-    character_id: "tailor"
-    text: "How may I help the gentleman?"
-    responses:
-      - id: "r07_003"
-        text: "I need to procure new garments."
-        next_node_id: "scene07_003"
-  - id: "scene07_003"
-    character_id: "tailor"
-    text: "I can indeed help with that. What price point were you thinking?"
-    responses:
-      - id: "r07_004"
-        text: "A Modest appearance."
-        next_node_id: "scene07_004"
-        triggers_game_events:
-          - game_event_type: "Influence"
-            game_event_id: "influence_add_scene07_003"
-          - game_event_type: "Wealth"
-            game_event_id: "wealth_sub_scene07_003"
-      - id: "r07_005"
-        text: "An Elegant appearance."
-        next_node_id: "scene07_004"
-        triggers_game_events:
-          - game_event_type: "Influence"
-            game_event_id: "influence_add_scene07_004"
-          - game_event_type: "Wealth"
-            game_event_id: "wealth_sub_scene07_004"
-  - id: "scene07_004"
-    character_id: "tailor"
-    text: "He selects the appropriate garments and gives them to you."
-    responses:
-      - id: "r07_006"
-        text: "Thank you, friend."
-        next_node_id: "s00_000"
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene09"
-  - id: "scene07_005"
-    character_id: "tailor"
-    text: "I cannot help you then, my apologies."
-    next_node_id: "s00_001"
-    auto_advance_delay: 2
-    triggers_game_events:
-      - game_event_type: "Scene"
-        game_event_id: "scene09"
+- id: "scene06_001"
+  character_id: "cc"
+  text: "I hear you are making a stir already, Comte."
+  responses:
+    - id: "r06_001"
+      text: "The advice was well placed, friend."
+      next_node_id: "scene06_002"
+- id: "scene06_002"
+  character_id: "cc"
+  text: "Indeed it was. I would now advise you to speak to Dangeau. A manic fellow, to be sure. But his proximity to the King might yield some positive leads on your next move."
+  responses:
+    - id: "r06_002"
+      text: "Thank you."
+      next_node_id: "scene06_003"
+- id: "scene06_003"
+  character_id: "dangeau"
+  text: "What can I help you with, monsieur le Comte?"
+  responses:
+    - id: "r06_003"
+      text: "I wish to improve my standing with the King."
+      next_node_id: "scene06_004"
+  triggers_game_events:
+    - game_event_type: "Journal"
+      game_event_id: "j01_005"
+- id: "scene06_004"
+  character_id: "dangeau"
+  text: "He looks you up and down. One suggestion would be to acquire a new set of clothing to replace those provincial rags."
+  next_node_id: "scene06_005"
+  auto_advance_delay: 4
+- id: "scene06_005"
+  character_id: "dangeau"
+  text: "He contemplates for a moment. It is risky, but the King will depart for Meudon after Dinner. He will likely not return until this evening. You could visit Madame de Maintenon in her salon this afternoon. If she speaks favourably of you to the King, your position will be secure for now."
+  next_node_id: "scene06_006"
+  auto_advance_delay: 6
+- id: "scene06_006"
+  character_id: "dangeau"
+  text: "But be warned, earning her ire will see you removed from the court before the King has a chance to have another look at you."
+  responses:
+    - id: "r06_004"
+      text: "I will travel into town to speak with the local tailor."
+      next_node_id: "s00_000"
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene07"
+    - id: "r06_005"
+      text: "I shall pay a visit to Madame de Maintenon in her salon."
+      next_node_id: "s00_000"
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene08"
+  
+# Scene 7: The Tailor of Versailles
+- id: "scene07_001"
+  character_id: "tailor"
+  text: "This store is a provider to the nobility. I assume you have the necessary funds? (1000)"
+  responses:
+    - id: "r07_001"
+      text: "I do."
+      next_node_id: "scene07_002"
+      requirements:
+        - requirement_type: "Wealth"
+          requirement_operation: "GreaterThan"
+          requirement_value: 1000
+    - id: "r07_002"
+      text: "I do not."
+      next_node_id: "scene07_005"
+- id: "scene07_002"
+  character_id: "tailor"
+  text: "How may I help the gentleman?"
+  responses:
+    - id: "r07_003"
+      text: "I need to procure new garments."
+      next_node_id: "scene07_003"
+- id: "scene07_003"
+  character_id: "tailor"
+  text: "I can indeed help with that. What price point were you thinking?"
+  responses:
+    - id: "r07_004"
+      text: "A Modest appearance."
+      next_node_id: "scene07_004"
+      triggers_game_events:
+        - game_event_type: "Influence"
+          game_event_id: "influence_add_scene07_003"
+        - game_event_type: "Wealth"
+          game_event_id: "wealth_sub_scene07_003"
+    - id: "r07_005"
+      text: "An Elegant appearance."
+      next_node_id: "scene07_004"
+      triggers_game_events:
+        - game_event_type: "Influence"
+          game_event_id: "influence_add_scene07_004"
+        - game_event_type: "Wealth"
+          game_event_id: "wealth_sub_scene07_004"
+- id: "scene07_004"
+  character_id: "tailor"
+  text: "He selects the appropriate garments and gives them to you."
+  responses:
+    - id: "r07_006"
+      text: "Thank you, friend."
+      next_node_id: "s00_000"
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene09"
+- id: "scene07_005"
+  character_id: "tailor"
+  text: "I cannot help you then, my apologies."
+  next_node_id: "s00_001"
+  auto_advance_delay: 2
+  triggers_game_events:
+    - game_event_type: "Scene"
+      game_event_id: "scene09"
 # Scene 8: The Salon of Madame de Maintenon
-  - id: "scene08_001"
-    character_id: "maintenon"
-    text: "Her eyes penetrate your being. Tell me, monsieur le Comte, how would you deal with wrongdoers in the court of our glorious King?"
-    responses:
-      - id: "r08_001"
-        text: "Compassion and atonement, Madame."
-        next_node_id: "scene08_002"
-      - id: "r08_002"
-        text: "Scorn and punishment, Madame."
-        next_node_id: "scene08_003"
-      - id: "r08_003"
-        text: "An eye for an eye, Madame."
-        next_node_id: "scene08_006"
-  - id: "scene08_002"
-    character_id: "maintenon"
-    text: "How would you atone for your lateness, monsieur le Comte?"
-    responses:
-      - id: "r08_004"
-        text: "I am here to do the King's bidding, Madame."
-        next_node_id: "scene08_008"
-  - id: "scene08_003"
-    character_id: "maintenon"
-    text: "Do you feel exile from the court is a fitting punishment, monsieur le Comte?"
-    responses:
-      - id: "r08_005"
-        text: "If God wills it, then that will be my punishment."
-        next_node_id: "scene08_004"
-        triggers_game_events:
-          - game_event_type: "Influence"
-            game_event_id: "influence_add_scene08_small"
-      - id: "r08_005"
-        text: "Please, I beg you Madame. Give me another chance!"
-        next_node_id: "scene08_005"
-  - id: "scene08_004"
-    character_id: "maintenon"
-    text: "God is forgiving, monsieur. Do not let his absolution go to waste. Go in peace."
-    responses:
-      - id: "r08_006"
-        text: "I pray for your health, Madame."
-        next_node_id: "s00_000"
-        triggers_game_events:
-          - game_event_type: "Scene"
-            game_event_id: "scene09"
-        triggers_game_events:
-          - game_event_type: "Influence"
-            game_event_id: "influence_add_scene08_med"
-  - id: "scene08_005"
-    character_id: "maintenon"
-    text: "Guards, remove this trespasser."
-    next_node_id: "s00_001"
-    auto_advance_delay: 3
-  - id: "scene08_006"
-    character_id: "maintenon"
-    text: "In disrespecting the King’s time and courtesy, how would you apply this principle, monsieur le Comte?"
-    responses:
-      - id: "r08_007"
-        text: "By using my time wisely to prove my utility in the King’s court, Madame."
-        next_node_id: "scene08_007"
-        triggers_game_events:
-          - game_event_type: "Influence"
-            game_event_id: "influence_add_scene08_large"
-  - id: "scene08_007"
-    character_id: "maintenon"
-    text: "Indeed you have, monsieur le Comte. Indeed you have."
-    next_node_id: "s00_001"
-    auto_advance_delay: 3
-    triggers_game_events:
-      - game_event_type: "Scene"
-        game_event_id: "scene09"
-  - id: "scene08_008"
-    character_id: "maintenon"
-    text: "You may yet survive this court, monsieur le Comte. Stay with us a while in conversation."
-    next_node_id: "s00_001"
-    auto_advance_delay: 3
-    triggers_game_events:
-      - game_event_type: "Scene"
-        game_event_id: "scene09"
+- id: "scene08_001"
+  character_id: "maintenon"
+  text: "Her eyes penetrate your being. Tell me, monsieur le Comte, how would you deal with wrongdoers in the court of our glorious King?"
+  responses:
+    - id: "r08_001"
+      text: "Compassion and atonement, Madame."
+      next_node_id: "scene08_002"
+    - id: "r08_002"
+      text: "Scorn and punishment, Madame."
+      next_node_id: "scene08_003"
+    - id: "r08_003"
+      text: "An eye for an eye, Madame."
+      next_node_id: "scene08_006"
+- id: "scene08_002"
+  character_id: "maintenon"
+  text: "How would you atone for your lateness, monsieur le Comte?"
+  responses:
+    - id: "r08_004"
+      text: "I am here to do the King's bidding, Madame."
+      next_node_id: "scene08_008"
+- id: "scene08_003"
+  character_id: "maintenon"
+  text: "Do you feel exile from the court is a fitting punishment, monsieur le Comte?"
+  responses:
+    - id: "r08_005"
+      text: "If God wills it, then that will be my punishment."
+      next_node_id: "scene08_004"
+      triggers_game_events:
+        - game_event_type: "Influence"
+          game_event_id: "influence_add_scene08_small"
+    - id: "r08_005"
+      text: "Please, I beg you Madame. Give me another chance!"
+      next_node_id: "scene08_005"
+- id: "scene08_004"
+  character_id: "maintenon"
+  text: "God is forgiving, monsieur. Do not let his absolution go to waste. Go in peace."
+  responses:
+    - id: "r08_006"
+      text: "I pray for your health, Madame."
+      next_node_id: "s00_000"
+      triggers_game_events:
+        - game_event_type: "Scene"
+          game_event_id: "scene09"
+      triggers_game_events:
+        - game_event_type: "Influence"
+          game_event_id: "influence_add_scene08_med"
+- id: "scene08_005"
+  character_id: "maintenon"
+  text: "Guards, remove this trespasser."
+  next_node_id: "s00_001"
+  auto_advance_delay: 3
+- id: "scene08_006"
+  character_id: "maintenon"
+  text: "In disrespecting the King’s time and courtesy, how would you apply this principle, monsieur le Comte?"
+  responses:
+    - id: "r08_007"
+      text: "By using my time wisely to prove my utility in the King’s court, Madame."
+      next_node_id: "scene08_007"
+      triggers_game_events:
+        - game_event_type: "Influence"
+          game_event_id: "influence_add_scene08_large"
+- id: "scene08_007"
+  character_id: "maintenon"
+  text: "Indeed you have, monsieur le Comte. Indeed you have."
+  next_node_id: "s00_001"
+  auto_advance_delay: 3
+  triggers_game_events:
+    - game_event_type: "Scene"
+      game_event_id: "scene09"
+- id: "scene08_008"
+  character_id: "maintenon"
+  text: "You may yet survive this court, monsieur le Comte. Stay with us a while in conversation."
+  next_node_id: "s00_001"
+  auto_advance_delay: 3
+  triggers_game_events:
+    - game_event_type: "Scene"
+      game_event_id: "scene09"
 # Scene 9: The King's Return
-  - id: "scene09_001_alt"
-    character_id: "bontemps"
-    text: "The King!"
-    next_node_id: "scene09_002_alt"
-    auto_advance_delay: 2
-  - id: "scene09_002_alt"
-    character_id: "louis"
-    text: "He smiles at you. You will fit in here as I had hoped, Comte."
-    next_node_id: "s00_001"
-    auto_advance_delay: 5
-    triggers_game_events:
-      - game_event_type: "Scene"
-        game_event_id: "scene10"
-  - id: "scene09_001"
-    character_id: "bontemps"
-    text: "The King"
-    next_node_id: "scene09_002"
-    auto_advance_delay: 2
-  - id: "scene09_002"
-    character_id: "louis"
-    text: "He points to you. I do not know this man."
-    next_node_id: "s00_001"
-    auto_advance_delay: 5
-    triggers_game_events:
-      - game_event_type: "Scene"
-        game_event_id: "scene10"
+- id: "scene09_001_alt"
+  character_id: "bontemps"
+  text: "The King!"
+  next_node_id: "scene09_002_alt"
+  auto_advance_delay: 2
+- id: "scene09_002_alt"
+  character_id: "louis"
+  text: "He smiles at you. You will fit in here as I had hoped, Comte."
+  next_node_id: "s00_001"
+  auto_advance_delay: 5
+  triggers_game_events:
+    - game_event_type: "Scene"
+      game_event_id: "scene10"
+- id: "scene09_001"
+  character_id: "bontemps"
+  text: "The King"
+  next_node_id: "scene09_002"
+  auto_advance_delay: 2
+- id: "scene09_002"
+  character_id: "louis"
+  text: "He points to you. I do not know this man."
+  next_node_id: "s00_001"
+  auto_advance_delay: 5
+  triggers_game_events:
+    - game_event_type: "Scene"
+      game_event_id: "scene10"

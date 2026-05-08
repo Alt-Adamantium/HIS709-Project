@@ -1,13 +1,8 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using UnityEngine;
 
 
-[System.Serializable]
-public class Dialogue
-{
-    public string id;
-}
+
 
 [System.Serializable]
 public class ResponseRequirement
@@ -100,11 +95,6 @@ public class Scene
     [CanBeNull] public List<GameEventTrigger> event_triggers;
 }
 
-[System.Serializable]
-public class SceneData
-{
-    public List<Scene> scenes;
-}
 
 public enum Operation
 {
@@ -120,10 +110,4 @@ public class NumericEvent
     public string id;
     public Operation operation;
     public int value;
-}
-
-[System.Serializable]
-public class NumericEventData
-{
-    public List<NumericEvent> events;
 }

@@ -13,19 +13,6 @@ public class CharacterData
     public string source_img;
 }
 
-[Serializable]
-public class DialogueData
-{
-    public List<DialogueNode> dialogueNodes;
-}
-
-[Serializable]
-public class Characters
-{
-    public List<CharacterData> characters;
-}
-
-
 public class DialogueManager : MonoBehaviour
 {
     public GameObject dialogueCanvas;
@@ -36,22 +23,20 @@ public class DialogueManager : MonoBehaviour
     
     private const string dialogueDataPath = "Config/dialogues.yaml";
     private const string characterDataPath = "Config/characters.yaml";
-    private DialogueData dialogData;
-    private Characters characters;
+    private List<DialogueNode> dialogData;
+    private List<CharacterData> characters;
     [SerializeField] DialogueInitialisation dialogueInitialiser;
 
     private Coroutine activeAutoAdvance;
     private DialogueNode currentDialogueNode;
     
     
-    public List<DialogueNode> DialogueNodes => dialogData.dialogueNodes;
+    public List<DialogueNode> DialogueNodes => dialogData;
     
     private void Awake()
     {
-        dialogData = YamlUtils.LoadDatabase<DialogueData>(dialogueDataPath);
-        characters = YamlUtils.LoadDatabase<Characters>(characterDataPath);
-        
-        
+        dialogData = YamlUtils.LoadDatabase<List<DialogueNode>>(dialogueDataPath);
+        characters = YamlUtils.LoadDatabase<List<CharacterData>>(characterDataPath);
     }
 
     private void Start()
@@ -59,8 +44,6 @@ public class DialogueManager : MonoBehaviour
         dialogueResponse = GetComponent<DialogueResponse>();
         dialogueDisplay = GetComponent<DialogueDisplay>();
         characterProfile = GetComponent<DialogueCharacterProfile>();
-        // UpdateDialogue(dialogueInitialiser.DialogueId);
-        // EndDialogue();
     }
 
     public void StartDialogue(string id)
@@ -95,7 +78,7 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        currentDialogueNode = dialogData.dialogueNodes.FirstOrDefault(n => n.id == nodeID);
+        currentDialogueNode = dialogData.FirstOrDefault(n => n.id == nodeID);
  
         if (currentDialogueNode.IsChained)
         {
@@ -135,7 +118,7 @@ public class DialogueManager : MonoBehaviour
 
     private void UpdateCharacterFromNode(DialogueNode node)
     {
-        var character = characters.characters.FirstOrDefault(c => c.id == node.character_id);
+        var character = characters.FirstOrDefault(c => c.id == node.character_id);
         characterProfile.UpdateProfile(character.name, character.source_img);
     }
     
@@ -192,18 +175,6 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    // private void TriggerResponse(Response response)
-    // {
-    //     if (response.HasTriggers)
-    //     {
-    //         response.triggers_game_events.ForEach(t => GameManager.Instance.OnGameEventTriggered(t));
-    //     }
-    //             
-    //     var responseTriggers = GetResponseTriggers(response.triggers_game_events);
-    //     responseTriggers.ForEach(t => GameManager.Instance.OnGameEventTriggered(t));
-    //
-    // }
-
     private List<GameEventTrigger> GetResponseTriggers(Response response)
     {
         List<GameEventTrigger> triggers = new List<GameEventTrigger>();
@@ -239,7 +210,6 @@ public class DialogueManager : MonoBehaviour
     private IEnumerator WaitAndAdvance(float delay, string nextID)
     {
         yield return new WaitForSeconds(delay);
-        // var node = dialogData.dialogueNodes.FirstOrDefault(n => n.id == nextID);
         UpdateDialogue(nextID);
     }
     

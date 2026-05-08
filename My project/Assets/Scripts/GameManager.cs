@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
     private List<GameEventTrigger> sceneTriggers  = new();
     private List<GameEventTrigger> dialogueTriggers = new();
     
-    private const string NUMERIC_EVENTS_PATH = "Config/GameEvents/numeric_events.yaml";
+    private const string NUMERIC_EVENTS_PATH = "Config/numeric_events.yaml";
     private List<NumericEvent> numericEvents;
     
     
@@ -46,8 +46,7 @@ public class GameManager : MonoBehaviour
         
         gameState.Reset();
         
-        numericEvents = new List<NumericEvent>();
-        numericEvents = YamlUtils.LoadDatabase<NumericEventData>(NUMERIC_EVENTS_PATH).events;
+        numericEvents = YamlUtils.LoadDatabase<List<NumericEvent>>(NUMERIC_EVENTS_PATH);
     }
 
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 using UnityEngine;
 
 public enum JournalEntryType
@@ -24,9 +25,9 @@ public class JournalManager : MonoBehaviour
     private const string CHARACTER_ATTRIBTUES_PATH = "Config/character_attributes.yaml";
     private const string EVENT_ATTRIBUTES_PATH = "Config/event_attributes.yaml";
     
-    private JournalData journalData;
-    private CharacterAttributesData characterAttributesData;
-    private EventAttributesData eventAttributesData;
+    private List<JournalEntry> journalData;
+    private List<CharacterAttributes> characterAttributesData;
+    private List<EventAttributes> eventAttributesData;
     
     private List<JournalEntry> journalEntries;
     public List<string> JournalEntries => journalEntries.Select(e => e.entry_id).ToList();
@@ -37,16 +38,16 @@ public class JournalManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        journalData = YamlUtils.LoadDatabase<JournalData>(JOURNAL_DATA_PATH);
-        characterAttributesData = YamlUtils.LoadDatabase<CharacterAttributesData>(CHARACTER_ATTRIBTUES_PATH);
-        var characterAttributes = characterAttributesData.characterAttributes.ToDictionary(d => d.journal_id, d => d);
-        eventAttributesData = YamlUtils.LoadDatabase<EventAttributesData>(EVENT_ATTRIBUTES_PATH);
-        var eventAttributes = eventAttributesData.eventAttributes.ToDictionary(d => d.journal_id, d => d);
+        journalData = YamlUtils.LoadDatabase<List<JournalEntry>>(JOURNAL_DATA_PATH);
+        characterAttributesData = YamlUtils.LoadDatabase<List<CharacterAttributes>>(CHARACTER_ATTRIBTUES_PATH);
+        var characterAttributes = characterAttributesData.ToDictionary(d => d.journal_id, d => d);
+        eventAttributesData = YamlUtils.LoadDatabase<List<EventAttributes>>(EVENT_ATTRIBUTES_PATH);
+        var eventAttributes = eventAttributesData.ToDictionary(d => d.journal_id, d => d);
         
         journalEntries = new List<JournalEntry>();
-        for (int i = 0; i < journalData.journalEntries.Count; i++)
+        for (int i = 0; i < journalData.Count; i++)
         {
-            var journalEntry = journalData.journalEntries[i];
+            var journalEntry = journalData[i];
             if (journalEntry.entry_type == JournalEntryType.Characters)
             {
                 var characterEntry = new CharacterEntry(journalEntry, characterAttributes[journalEntry.entry_id]);
@@ -63,11 +64,6 @@ public class JournalManager : MonoBehaviour
                 journalEntries.Add(conceptEntry);
             }
         }
-
-        // characterEntries = FilterJournalEntries<CharacterEntry>();
-        // characterEntries = journalEntries.
-        // eventEntries = FilterJournalEntries<EventEntry>();
-        // conceptEntries = FilterJournalEntries<ConceptEntry>();
         
     }
 
@@ -82,40 +78,13 @@ public class JournalManager : MonoBehaviour
     public T GetJournalEntry<T>(string entryId) where T : JournalEntry
     {
         return journalEntries.FirstOrDefault(e => e.entry_id == entryId) as T;
-        // if (typeof(T) == typeof(CharacterEntry))
-        // {
-        //     return characterEntries[entryId] as T;
-        // }
-        // else if (typeof(T) == typeof(EventEntry))
-        // {
-        //     return eventEntries[entryId] as T;
-        // }
-        // else
-        // {
-        //     return conceptEntries[entryId] as T;
-        // }
     }
 
-    // private Dictionary<string, T> FilterJournalEntries<T>() where T : JournalEntry
-    // {
-    //     var entries = journalEntries
-    //         .Where(e => e.GetType() == typeof(T))
-    //         .ToList()
-    //         .ToDictionary(e => e.entry_id, e => e as T);
-    //     Debug.Log($"Loaded {entries.Count} {typeof(T)} entries.");
-    //     return entries;
-    // }
-    //
     public void OpenJournal()
     {
         journalGameObject.SetActive(true);
     }
-
-    public void CloseJournal()
-    {
-        journalGameObject.SetActive(false);
-    }
-
+    
     public void UpdateJournal(string entryID)
     {
         var entry = journalEntries.Find(e => e.entry_id == entryID);
