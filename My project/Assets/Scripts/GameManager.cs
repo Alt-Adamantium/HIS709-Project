@@ -277,6 +277,10 @@ public class GameManager : MonoBehaviour
         UnityAction onSceneTransitioned = null;
         if (scene.event_triggers is { Count: > 0 })
         {
+            onSceneTransitioned += () =>
+            {
+                playerInterface.SetActive(true);
+            };
             foreach (var trigger in scene.event_triggers)
             {
                 if (!gameState.HasHappened(trigger))
