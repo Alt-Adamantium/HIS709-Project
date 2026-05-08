@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class SceneManager : MonoBehaviour
 {
-    [SerializeField] TransitionManager transitionManager;
+    [SerializeField] SceneTransitionHandler sceneTransitionHandler;
     
     [SerializeField] Image sceneBackground;
     
@@ -40,6 +40,6 @@ public class SceneManager : MonoBehaviour
 
     public void TransitionToScene(TransitionData transitionData)
     {
-        transitionManager.PlayTransition(transitionData);
+        sceneTransitionHandler.PlayTransition(transitionData);
     }
 }
