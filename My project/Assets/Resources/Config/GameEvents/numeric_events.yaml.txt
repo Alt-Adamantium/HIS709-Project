@@ -1,0 +1,69 @@
+events:
+# Wealth
+  - id: "wealth_sub_02"
+    operation: "Subtract"
+    value: 500
+  - id: "wealth_sub_03"
+    operation: "Subtract"
+    value: 1000
+  - id: "wealth_add_scene05_007"
+    operation: "Add"
+    value: 500
+  - id: "wealth_sub_scene07_003"
+    operation: "Subtract"
+    value: 1000
+  - id: "wealth_sub_scene07_004"
+    operation: "Subtract"
+    value: 2000
+  
+  
+  # Influence
+  - id: "influence_sub_king1"
+    operation: "Subtract"
+    value: 100
+  - id: "influence_sub_king2"
+    operation: "Subtract"
+    value: 50
+  - id: "influence_add_02"
+    operation: "Add"
+    value: 10
+  - id: "influence_add_03"
+    operation: "Add"
+    value: 20
+  - id: "influence_add_05"
+    operation: "Add"
+    value: 10
+  - id: "influence_add_scene05_007"
+    operation: "Add"
+    value: 5
+  - id: "influence_add_scene07_003"
+    operation: "Add"
+    value: 25
+  - id: "influence_add_scene07_004"
+    operation: "Add"
+    value: 40
+  - id: "influence_add_scene08_small"
+    operation: "Add"
+    value: 15
+  - id: "influence_add_scene08_med"
+    operation: "Add"
+    value: 20
+  - id: "influence_add_scene08_large"
+    operation: "Add"
+    value: 30
+# Time
+  - id: "time_03"
+    operation: "Add"
+    value: 10
+  - id: "time_04"
+    operation: "Add"
+    value: 12
+  - id: "time_05"
+    operation: "Add"
+    value: 13
+  - id: "time_06"
+    operation: "Add"
+    value: "16"
+  - id: "time_07"
+    operation: "Add"
+    value: "19"

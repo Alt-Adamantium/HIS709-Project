@@ -1,0 +1,7 @@
+event_attributes:
+    - journal_id: "j03_001"
+      event_date: "27 September 1688 - 20 September 1697"
+    - journal_id: "j03_002"
+      event_date: "2 July 1695 - 4 September 1695"
+    - journal_id: "j03_003"
+      event_date: "1693 - 1694"
