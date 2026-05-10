@@ -16,7 +16,7 @@ namespace Journal.Views
         public override void ShowEntry(JournalEntry entry)
         {
             base.ShowEntry(entry);
-            headerText.SetText(entry.entry_type.ToString());            
+            headerText.SetText(entry.entryType.ToString());            
         }
 
         protected override void Start()

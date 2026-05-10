@@ -16,10 +16,10 @@ public abstract class EntryView : MonoBehaviour
 
     protected void UpdateBaseView(JournalEntry entry)
     {
-        entryTitle.SetText(entry.entry_title);
-        var image = Resources.Load<Sprite>(entry.source_img);
+        entryTitle.SetText(entry.entryTitle);
+        var image = Resources.Load<Sprite>(entry.entrySrcImg);
         entryImage.sprite = image;
-        entryContents.SetText(entry.entry_content);
+        entryContents.SetText(entry.entryContent);
     }
     
 }

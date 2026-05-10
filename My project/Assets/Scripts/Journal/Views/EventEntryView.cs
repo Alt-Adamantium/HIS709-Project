@@ -10,6 +10,6 @@ public class EventEntryView : EntryView
     {
         EventEntry entry = journalManager.GetJournalEntry<EventEntry>(entryId);
         UpdateBaseView(entry);
-        dateText.SetText(entry.event_date);
+        dateText.SetText(entry.eventDate);
     }
 }

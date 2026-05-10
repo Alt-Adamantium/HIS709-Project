@@ -43,7 +43,7 @@ public class GameState : ScriptableObject
 
     public bool HasHappened(GameEventTrigger trigger)
     {
-        var key = (trigger.game_event_type, trigger.game_event_id);
+        var key = (game_event_type: trigger.gameEventType, game_event_id: trigger.gameEventId);
         return eventStates[key];
     }
     

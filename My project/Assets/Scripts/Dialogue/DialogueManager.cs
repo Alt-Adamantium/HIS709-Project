@@ -10,7 +10,7 @@ public class CharacterData
 {
     public string id;
     public string name;
-    public string source_img;
+    public string characterImgSrc;
 }
 
 public class DialogueManager : MonoBehaviour
@@ -21,8 +21,8 @@ public class DialogueManager : MonoBehaviour
     private DialogueDisplay dialogueDisplay;
     private DialogueCharacterProfile characterProfile;
     
-    private const string dialogueDataPath = "Config/dialogues.yaml";
-    private const string characterDataPath = "Config/characters.yaml";
+    private const string dialogueDataPath = "config/dialogues.yaml";
+    private const string characterDataPath = "config/characters.yaml";
     private List<DialogueNode> dialogData;
     private List<CharacterData> characters;
     [SerializeField] DialogueInitialisation dialogueInitialiser;
@@ -65,14 +65,14 @@ public class DialogueManager : MonoBehaviour
     private void UpdateDialogue(string nodeID)
     {
         dialogueResponse.Clear();
-        if (currentDialogueNode is { triggers_game_events: {Count: > 0} } ) 
-            currentDialogueNode.triggers_game_events.ForEach(GameManager.Instance.OnGameEventTriggered);
+        if (currentDialogueNode is { triggersGameEvents: {Count: > 0} } ) 
+            currentDialogueNode.triggersGameEvents.ForEach(GameManager.Instance.OnGameEventTriggered);
 
         if (nodeID.Equals("s00_001"))
         {
             if (currentDialogueNode.HasTriggers)
             {
-                currentDialogueNode.triggers_game_events.ForEach(t => GameManager.Instance.OnGameEventTriggered(t));
+                currentDialogueNode.triggersGameEvents.ForEach(t => GameManager.Instance.OnGameEventTriggered(t));
             }
             EndDialogue();
             return;
@@ -83,7 +83,7 @@ public class DialogueManager : MonoBehaviour
         if (currentDialogueNode.IsChained)
         {
             // dialogueDisplay.SetDialogueText(node.text);
-            if (currentDialogueNode.auto_advance_delay.HasValue)
+            if (currentDialogueNode.autoAdvanceDelay.HasValue)
             {
                 if (activeAutoAdvance != null)
                 {
@@ -92,13 +92,13 @@ public class DialogueManager : MonoBehaviour
                 }
                 UpdateCharacterFromNode(currentDialogueNode);
                 dialogueDisplay.SetDialogueText(currentDialogueNode.text);
-                activeAutoAdvance = StartCoroutine(WaitAndAdvance(currentDialogueNode.auto_advance_delay.Value, currentDialogueNode.next_node_id));    
+                activeAutoAdvance = StartCoroutine(WaitAndAdvance(currentDialogueNode.autoAdvanceDelay.Value, currentDialogueNode.nextNodeId));    
             }
             else
             {
                 dialogueDisplay.SetNextButton(() =>
                 {
-                    UpdateDialogue(currentDialogueNode.next_node_id);
+                    UpdateDialogue(currentDialogueNode.nextNodeId);
                 });    
             }
             
@@ -118,8 +118,8 @@ public class DialogueManager : MonoBehaviour
 
     private void UpdateCharacterFromNode(DialogueNode node)
     {
-        var character = characters.FirstOrDefault(c => c.id == node.character_id);
-        characterProfile.UpdateProfile(character.name, character.source_img);
+        var character = characters.FirstOrDefault(c => c.id == node.characterId);
+        characterProfile.UpdateProfile(character.name, character.characterImgSrc);
     }
     
 
@@ -143,7 +143,7 @@ public class DialogueManager : MonoBehaviour
 
                 if (requirementsMet)
                 {
-                    string nextNodeId = response.next_node_id;
+                    string nextNodeId = response.nextNodeId;
                     string responseID = response.id;
                 
                 
@@ -179,7 +179,7 @@ public class DialogueManager : MonoBehaviour
     {
         List<GameEventTrigger> triggers = new List<GameEventTrigger>();
         if (response.HasTriggers)
-            return response.triggers_game_events;
+            return response.triggersGameEvents;
         return triggers;
     }
 
@@ -187,7 +187,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (currentDialogueNode.HasTriggers)
         {
-            foreach (var eventTrigger in currentDialogueNode.triggers_game_events)
+            foreach (var eventTrigger in currentDialogueNode.triggersGameEvents)
             {
                 GameManager.Instance.OnGameEventTriggered(eventTrigger);
             }
@@ -199,7 +199,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (response.HasTriggers)
         {
-            foreach (var eventTrigger in response.triggers_game_events)
+            foreach (var eventTrigger in response.triggersGameEvents)
             {
                 GameManager.Instance.OnGameEventTriggered(eventTrigger);
             }

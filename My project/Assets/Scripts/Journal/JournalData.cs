@@ -4,94 +4,85 @@ using Unity.VisualScripting;
 [System.Serializable]
 public class CharacterAttributes
 {
-    public string journal_id;
-    public string influence_level;
+    public string journalId;
+    public string influenceLevel;
     public string title;
-    public string date_of_birth;
+    public string dateOfBirth;
     public string age;
 }
 
 [System.Serializable]
 public class EventAttributes
 {
-    public string journal_id;
-    public string event_date;
+    public string journalId;
+    public string eventDate;
 }
 
 [System.Serializable]
 public class JournalEntry
 {
-    public string entry_id;
-    public string entry_title;
-    public JournalEntryType entry_type;
-    public string entry_content;
-    public string source_img;
-}
+    public string entryId;
+    public string entryTitle;
+    public JournalEntryType entryType;
+    public string entryContent;
+    public string entrySrcImg;
 
-[System.Serializable]
-public class JournalData
-{
-    public List<JournalEntry> journalEntries;
-}
+    public JournalEntry()
+    {
+        
+    }
+    
+    public JournalEntry(string entryId, string entryTitle, JournalEntryType entryType, string entryContent, string entrySrcImg)
+    {
+        this.entryId = entryId;
+        this.entryTitle = entryTitle;
+        this.entryType = entryType;
+        this.entryContent = entryContent;
+        this.entrySrcImg = entrySrcImg;
+    }
 
-[System.Serializable]
-public class CharacterAttributesData
-{
-    public List<CharacterAttributes> characterAttributes;
-}
-
-[System.Serializable]
-public class EventAttributesData
-{
-    public List<EventAttributes> eventAttributes;
+    public JournalEntry(JournalEntry entry)
+    {
+        entryId = entry.entryId;
+        entryTitle = entry.entryTitle;
+        entryType = entry.entryType;
+        entryContent = entry.entryContent;
+        entrySrcImg = entry.entrySrcImg;
+    }
+    
 }
 
 public class CharacterEntry : JournalEntry
 {
-    public string influence_level;
+    public string influenceLevel;
     public string title;
-    public string date_of_birth;
+    public string dateOfBirth;
     public string age;
     
-    public CharacterEntry(JournalEntry entry, CharacterAttributes attributes)
+    public CharacterEntry(JournalEntry entry, CharacterAttributes attributes) : base(entry)
     {
-        this.entry_id = entry.entry_id;
-        this.entry_title = entry.entry_title;
-        this.entry_type = entry.entry_type;
-        this.entry_content = entry.entry_content;
-        this.source_img = entry.source_img;
-        
-        this.influence_level = attributes.influence_level;
-        this.date_of_birth = attributes.date_of_birth;
-        this.age = attributes.age;
-        this.title = attributes.title;
-        
+        influenceLevel = attributes.influenceLevel;
+        dateOfBirth = attributes.dateOfBirth;
+        age = attributes.age;
+        title = attributes.title;
     }
+
 }
 
 public class EventEntry: JournalEntry
 {
-    public string event_date;
+    public string eventDate;
 
-    public EventEntry(JournalEntry entry, EventAttributes attributes)
+    public EventEntry(JournalEntry entry, EventAttributes attributes) : base(entry)
     {
-        this.entry_id = entry.entry_id;
-        this.entry_title = entry.entry_title;
-        this.entry_type = entry.entry_type;
-        this.entry_content = entry.entry_content;
-        this.source_img = entry.source_img;
-        this.event_date = attributes.event_date;
+        eventDate = attributes.eventDate;
     }
 }
 
 public class ConceptEntry : JournalEntry
 {
-    public ConceptEntry(JournalEntry entry)
+    public ConceptEntry(JournalEntry entry) :  base(entry)
     {
-        this.entry_id = entry.entry_id;
-        this.entry_title = entry.entry_title;
-        this.entry_type = entry.entry_type;
-        this.entry_content = entry.entry_content;
-        this.source_img = entry.source_img;
+        
     }
 }

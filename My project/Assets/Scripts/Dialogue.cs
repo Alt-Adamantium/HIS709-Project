@@ -16,20 +16,20 @@ public class Response
 {
     public string id;
     public string text;
-    public string next_node_id;
+    public string nextNodeId;
     [CanBeNull] public List<ResourceRequirement> requirements;
-    [CanBeNull] public List<GameEventTrigger> triggers_game_events;
+    [CanBeNull] public List<GameEventTrigger> triggersGameEvents;
 
-    public bool HasTriggers => triggers_game_events is { Count: > 0 };
+    public bool HasTriggers => triggersGameEvents is { Count: > 0 };
         
 }
-
-[System.Serializable]
-public class DialogueRequirement
-{
-    public string requirement_type;
-    public string requirement_id;
-}
+//
+// [System.Serializable]
+// public class DialogueRequirement
+// {
+//     public string requirementType;
+//     public string requirementId;
+// }
 
 public enum ResourceRequirementType
 {
@@ -40,22 +40,22 @@ public enum ResourceRequirementType
 [System.Serializable]
 public class ResourceRequirement
 {
-    public ResourceRequirementType requirement_type;
-    public Operation requirement_operation;
-    public int requirement_value;
+    public ResourceRequirementType requirementType;
+    public Operation requirementOperation;
+    public int requirementValue;
 }
 
 [System.Serializable]
 public class TriggerEvent
 {
-    public EventType game_event_type;
-    public string game_event_id;
+    public EventType gameEventType;
+    public string gameEventId;
 }
 
 [System.Serializable]
 public class ConditionalTrigger
 {
-    public string alt_event_id;
+    public string altEventId;
     [CanBeNull] public List<TriggerEvent> conditions;
     [CanBeNull] public List<ResourceRequirement> requirements;
 }
@@ -63,26 +63,26 @@ public class ConditionalTrigger
 [System.Serializable]
 public class GameEventTrigger
 {
-    public EventType game_event_type;
-    public string game_event_id;
-    [CanBeNull] public ConditionalTrigger conditional_trigger;
+    public EventType gameEventType;
+    public string gameEventId;
+    [CanBeNull] public ConditionalTrigger conditionalTrigger;
 }
 
 [System.Serializable]
 public class DialogueNode
 {
     public string id;
-    public string character_id;
+    public string characterId;
     public string text;
     public List<Response> responses = new List<Response>();
-    [CanBeNull] public string next_node_id;
-    public float? auto_advance_delay;
-    [CanBeNull] public List<DialogueRequirement> requirements;
-    [CanBeNull] public List<GameEventTrigger> triggers_game_events;
+    [CanBeNull] public string nextNodeId;
+    public float? autoAdvanceDelay;
+    // [CanBeNull] public List<DialogueRequirement> requirements;
+    [CanBeNull] public List<GameEventTrigger> triggersGameEvents;
     
-    public bool IsChained => !string.IsNullOrEmpty(next_node_id);
+    public bool IsChained => !string.IsNullOrEmpty(nextNodeId);
     
-    public bool HasTriggers => triggers_game_events is { Count: > 0 };
+    public bool HasTriggers => triggersGameEvents is { Count: > 0 };
     
 }
 
@@ -91,8 +91,8 @@ public class Scene
 {
     public string id;
     public string title;
-    public string background_img;
-    [CanBeNull] public List<GameEventTrigger> event_triggers;
+    public string backgroundImgSrc;
+    [CanBeNull] public List<GameEventTrigger> eventTriggers;
 }
 
 

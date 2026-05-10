@@ -8,7 +8,7 @@ public class SceneManager : MonoBehaviour
     
     [SerializeField] Image sceneBackground;
     
-    private const string SCENE_DATA_PATH = "Config/scenes.yaml";
+    private const string SCENE_DATA_PATH = "config/scenes.yaml";
     private List<Scene> sceneData;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -35,7 +35,7 @@ public class SceneManager : MonoBehaviour
     public void TransitionToScene(string id)
     {
         Scene scene = sceneData.Find(x => x.id == id);
-        scene.event_triggers.ForEach(trigger => GameManager.Instance.OnGameEventTriggered(trigger));
+        scene.eventTriggers.ForEach(trigger => GameManager.Instance.OnGameEventTriggered(trigger));
     }
 
     public void TransitionToScene(TransitionData transitionData)

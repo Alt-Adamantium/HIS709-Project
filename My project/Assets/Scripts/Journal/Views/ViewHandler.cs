@@ -24,14 +24,14 @@ public class ViewHandler : MonoBehaviour
         ClearViews();
         if (entry is CharacterEntry)
         {
-            SetCharacterEntryView(entry.entry_id);
+            SetCharacterEntryView(entry.entryId);
         } else if (entry is EventEntry)
         {
-            SetEventEntryView(entry.entry_id);
+            SetEventEntryView(entry.entryId);
         }
         else
         {
-            SetConceptEntryView(entry.entry_id);
+            SetConceptEntryView(entry.entryId);
         }
     }
     

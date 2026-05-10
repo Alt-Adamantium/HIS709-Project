@@ -21,16 +21,16 @@ public class JournalManager : MonoBehaviour
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioClip audioClip;
     
-    private const string JOURNAL_DATA_PATH = "Config/journal.yaml";
-    private const string CHARACTER_ATTRIBTUES_PATH = "Config/character_attributes.yaml";
-    private const string EVENT_ATTRIBUTES_PATH = "Config/event_attributes.yaml";
+    private const string JOURNAL_DATA_PATH = "config/journal.yaml";
+    private const string CHARACTER_ATTRIBTUES_PATH = "config/character_attributes.yaml";
+    private const string EVENT_ATTRIBUTES_PATH = "config/event_attributes.yaml";
     
     private List<JournalEntry> journalData;
     private List<CharacterAttributes> characterAttributesData;
     private List<EventAttributes> eventAttributesData;
     
     private List<JournalEntry> journalEntries;
-    public List<string> JournalEntries => journalEntries.Select(e => e.entry_id).ToList();
+    public List<string> JournalEntries => journalEntries.Select(e => e.entryId).ToList();
     private List<CharacterEntry> characterEntries = new();
     private List<EventEntry> eventEntries = new();
     private List<ConceptEntry> conceptEntries = new();
@@ -40,22 +40,22 @@ public class JournalManager : MonoBehaviour
     {
         journalData = YamlUtils.LoadDatabase<List<JournalEntry>>(JOURNAL_DATA_PATH);
         characterAttributesData = YamlUtils.LoadDatabase<List<CharacterAttributes>>(CHARACTER_ATTRIBTUES_PATH);
-        var characterAttributes = characterAttributesData.ToDictionary(d => d.journal_id, d => d);
+        var characterAttributes = characterAttributesData.ToDictionary(d => d.journalId, d => d);
         eventAttributesData = YamlUtils.LoadDatabase<List<EventAttributes>>(EVENT_ATTRIBUTES_PATH);
-        var eventAttributes = eventAttributesData.ToDictionary(d => d.journal_id, d => d);
+        var eventAttributes = eventAttributesData.ToDictionary(d => d.journalId, d => d);
         
         journalEntries = new List<JournalEntry>();
         for (int i = 0; i < journalData.Count; i++)
         {
             var journalEntry = journalData[i];
-            if (journalEntry.entry_type == JournalEntryType.Characters)
+            if (journalEntry.entryType == JournalEntryType.Characters)
             {
-                var characterEntry = new CharacterEntry(journalEntry, characterAttributes[journalEntry.entry_id]);
+                var characterEntry = new CharacterEntry(journalEntry, characterAttributes[journalEntry.entryId]);
                 journalEntries.Add(characterEntry);
             } 
-            else if (journalEntry.entry_type == JournalEntryType.Events)
+            else if (journalEntry.entryType == JournalEntryType.Events)
             {
-                var eventEntry = new EventEntry(journalEntry, eventAttributes[journalEntry.entry_id]);
+                var eventEntry = new EventEntry(journalEntry, eventAttributes[journalEntry.entryId]);
                 journalEntries.Add(eventEntry);
             }
             else
@@ -77,7 +77,7 @@ public class JournalManager : MonoBehaviour
 
     public T GetJournalEntry<T>(string entryId) where T : JournalEntry
     {
-        return journalEntries.FirstOrDefault(e => e.entry_id == entryId) as T;
+        return journalEntries.FirstOrDefault(e => e.entryId == entryId) as T;
     }
 
     public void OpenJournal()
@@ -87,7 +87,7 @@ public class JournalManager : MonoBehaviour
     
     public void UpdateJournal(string entryID)
     {
-        var entry = journalEntries.Find(e => e.entry_id == entryID);
+        var entry = journalEntries.Find(e => e.entryId == entryID);
         StartCoroutine(UpdateEntry(entry));
     }
 
@@ -99,7 +99,7 @@ public class JournalManager : MonoBehaviour
     
     private void UnlockEntry(JournalEntry entry)
     {
-        switch (entry.entry_type)
+        switch (entry.entryType)
         {
             case JournalEntryType.Characters:
                 characterEntries.Add(entry as CharacterEntry);

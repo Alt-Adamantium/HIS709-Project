@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
     private List<GameEventTrigger> sceneTriggers  = new();
     private List<GameEventTrigger> dialogueTriggers = new();
     
-    private const string NUMERIC_EVENTS_PATH = "Config/numeric_events.yaml";
+    private const string NUMERIC_EVENTS_PATH = "config/numeric_events.yaml";
     private List<NumericEvent> numericEvents;
     
     
@@ -56,23 +56,23 @@ public class GameManager : MonoBehaviour
         List<DialogueNode> dialogueNodes = dialogueManager.DialogueNodes;
          
         sceneTriggers = scenes
-            .Where(scene => scene.event_triggers is { Count: > 0 })
-            .SelectMany(scene => scene.event_triggers)
+            .Where(scene => scene.eventTriggers is { Count: > 0 })
+            .SelectMany(scene => scene.eventTriggers)
             .ToList();
-        sceneTriggers.ForEach(trigger => gameState.AddEventID(trigger.game_event_type, trigger.game_event_id));        
+        sceneTriggers.ForEach(trigger => gameState.AddEventID(trigger.gameEventType, trigger.gameEventId));        
 
         var nodeTriggers = dialogueNodes
             .Where(d => d.HasTriggers)
-            .SelectMany(d => d.triggers_game_events);
+            .SelectMany(d => d.triggersGameEvents);
         var responseTriggers = dialogueNodes
             .Where(d => d.responses.Count > 0)
             .SelectMany(d => d.responses)
             .Where(r => r.HasTriggers)
-            .SelectMany(r => r.triggers_game_events);
+            .SelectMany(r => r.triggersGameEvents);
         
         dialogueTriggers = nodeTriggers.Union(responseTriggers).ToList();
         
-        dialogueTriggers.ForEach(trigger => gameState.AddEventID(trigger.game_event_type, trigger.game_event_id));
+        dialogueTriggers.ForEach(trigger => gameState.AddEventID(trigger.gameEventType, trigger.gameEventId));
         playerManager.Initialise(gameState.wealth, gameState.influence, gameState.currentHour, gameState.currentMinute);
         if (gameSettings.unlockAllJournalEntries)
         {
@@ -93,10 +93,10 @@ public class GameManager : MonoBehaviour
 
     public TransitionData OnSceneTriggered(Scene scene)
     {
-        var triggers = scene.event_triggers;
+        var triggers = scene.eventTriggers;
         UnityAction onSceneTransition = () =>
         {
-            sceneManager.UpdateSceneBackground(scene.background_img);
+            sceneManager.UpdateSceneBackground(scene.backgroundImgSrc);
         };
         
         UnityAction onSceneTransitioned = null;
@@ -109,7 +109,7 @@ public class GameManager : MonoBehaviour
         return new TransitionData(
             scene.title,
             "On Scene",
-            scene.background_img,
+            scene.backgroundImgSrc,
             null,
             onSceneTransition,
             onSceneTransitioned
@@ -118,17 +118,17 @@ public class GameManager : MonoBehaviour
 
     private void OnSceneEventTriggered(GameEventTrigger trigger)
     {
-        var scene = sceneManager.GetScene(trigger.game_event_id);
+        var scene = sceneManager.GetScene(trigger.gameEventId);
 
         void OnSceneTransition()
         {
-            sceneManager.UpdateSceneBackground(scene.background_img);
+            sceneManager.UpdateSceneBackground(scene.backgroundImgSrc);
         }
 
         UnityAction onSceneTransitioned = null;
-        if (scene.event_triggers is { Count: > 0 })
+        if (scene.eventTriggers is { Count: > 0 })
         {
-            var triggers = scene.event_triggers;
+            var triggers = scene.eventTriggers;
     
             triggers.ForEach(trigger => onSceneTransitioned += () =>
             {
@@ -141,7 +141,7 @@ public class GameManager : MonoBehaviour
         var transitionData = new TransitionData(
             scene.title,
             "",
-            scene.background_img,
+            scene.backgroundImgSrc,
             null,
             OnSceneTransition,
             onSceneTransitioned
@@ -152,7 +152,7 @@ public class GameManager : MonoBehaviour
 
     private void OnJournalEventTriggered(GameEventTrigger trigger)
     {
-        journalManager.UpdateJournal(trigger.game_event_id);
+        journalManager.UpdateJournal(trigger.gameEventId);
     }
 
     private void OnDialogueEventTriggered(GameEventTrigger trigger)
@@ -163,24 +163,24 @@ public class GameManager : MonoBehaviour
 
     public bool ResourceConditionMet(ResourceRequirement requirement)
     {
-        if (requirement.requirement_type.Equals(ResourceRequirementType.Influence))
+        if (requirement.requirementType.Equals(ResourceRequirementType.Influence))
         {
-            return gameState.influence >=  requirement.requirement_value;
+            return gameState.influence >=  requirement.requirementValue;
         }
 
-        return gameState.wealth >= requirement.requirement_value;
+        return gameState.wealth >= requirement.requirementValue;
     }
     
     private string CheckTriggerConditions(GameEventTrigger trigger)
     {
-        if (trigger.conditional_trigger != null)
+        if (trigger.conditionalTrigger != null)
         {
-            var conditions = trigger.conditional_trigger.conditions;
-            var resourceConditions = trigger.conditional_trigger.requirements;
+            var conditions = trigger.conditionalTrigger.conditions;
+            var resourceConditions = trigger.conditionalTrigger.requirements;
             
             
             bool triggerConditionsMet = conditions is not { Count: > 0 } || conditions.All(condition =>
-                gameState.HasHappened(condition.game_event_type, condition.game_event_id));
+                gameState.HasHappened(condition.gameEventType, condition.gameEventId));
 
             bool resourceConditionsMet = true;
             if (resourceConditions is { Count: > 0 })
@@ -190,16 +190,16 @@ public class GameManager : MonoBehaviour
             }
 
             bool conditionsMet = triggerConditionsMet && resourceConditionsMet;
-            var value = conditionsMet ? trigger.conditional_trigger.alt_event_id: trigger.game_event_id;
+            var value = conditionsMet ? trigger.conditionalTrigger.altEventId: trigger.gameEventId;
             return value;
         }
 
-        return trigger.game_event_id;
+        return trigger.gameEventId;
     }
 
     private void OnWealthEventTriggered(GameEventTrigger trigger)
     {
-        NumericEvent numericEvent = numericEvents.Find(e => e.id == trigger.game_event_id);
+        NumericEvent numericEvent = numericEvents.Find(e => e.id == trigger.gameEventId);
 
         gameState.wealth += numericEvent.operation.Equals(Operation.Add) ? numericEvent.value : -numericEvent.value;
         
@@ -208,7 +208,7 @@ public class GameManager : MonoBehaviour
 
     private void OnInfluenceEventTriggered(GameEventTrigger trigger)
     {
-        NumericEvent numericEvent = numericEvents.Find(e => e.id == trigger.game_event_id);
+        NumericEvent numericEvent = numericEvents.Find(e => e.id == trigger.gameEventId);
         
         gameState.influence += numericEvent.operation.Equals(Operation.Add) ? numericEvent.value : -numericEvent.value;
         
@@ -217,7 +217,7 @@ public class GameManager : MonoBehaviour
 
     private void OnTimeEventTriggered(GameEventTrigger trigger)
     {
-        NumericEvent numericEvent = numericEvents.Find(e => e.id == trigger.game_event_id);
+        NumericEvent numericEvent = numericEvents.Find(e => e.id == trigger.gameEventId);
         playerManager.OnTimeChanged(numericEvent.value, 0);
     }
 
@@ -229,16 +229,16 @@ public class GameManager : MonoBehaviour
     
     public void OnGameEventTriggered(GameEventTrigger trigger)
     {
-        if (gameState.HasHappened(trigger.game_event_type, trigger.game_event_id))
+        if (gameState.HasHappened(trigger.gameEventType, trigger.gameEventId))
         {
             return;
         }
         
-        var key = (trigger.game_event_type, trigger.game_event_id);
+        var key = (game_event_type: trigger.gameEventType, game_event_id: trigger.gameEventId);
         gameState.UpdateEventState(key);
         
         
-        switch (trigger.game_event_type)
+        switch (trigger.gameEventType)
         {
             case EventType.Scene:
                 OnSceneEventTriggered(trigger);
@@ -274,19 +274,19 @@ public class GameManager : MonoBehaviour
 
         void OnSceneTransition()
         {
-            sceneManager.UpdateSceneBackground(scene.background_img);
+            sceneManager.UpdateSceneBackground(scene.backgroundImgSrc);
         }
 
         
         
         UnityAction onSceneTransitioned = null;
-        if (scene.event_triggers is { Count: > 0 })
+        if (scene.eventTriggers is { Count: > 0 })
         {
             onSceneTransitioned += () =>
             {
                 playerInterface.SetActive(true);
             };
-            foreach (var trigger in scene.event_triggers)
+            foreach (var trigger in scene.eventTriggers)
             {
                 if (!gameState.HasHappened(trigger))
                 {
@@ -302,7 +302,7 @@ public class GameManager : MonoBehaviour
         var transitionData = new TransitionData(
             scene.title,
             "",
-            scene.background_img,
+            scene.backgroundImgSrc,
             null,
             OnSceneTransition,
             onSceneTransitioned

@@ -21,10 +21,10 @@ public class CharacterEntryView : EntryView
         CharacterEntry entry = journalManager.GetJournalEntry<CharacterEntry>(entryId);
         
         UpdateBaseView(entry);
-        influenceLevelText.SetText(entry.influence_level);
+        influenceLevelText.SetText(entry.influenceLevel);
         characterAgeText.SetText(entry.age);
         characterTitleText.SetText(entry.title);
-        birthDateText.SetText(entry.date_of_birth);
+        birthDateText.SetText(entry.dateOfBirth);
         
     }
 }

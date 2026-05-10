@@ -1,0 +1,36 @@
+
+- journalId: "j01_001"
+  influenceLevel: "4"
+  title: "Governor"
+  dateOfBirth: ""
+  age: 60
+- journalId: "j01_002"
+  influenceLevel: "7"
+  title: "King of France and of Navarre"
+  dateOfBirth: "September 5, 1638"
+  age: 56
+- journalId: "j01_003"
+  influenceLevel: "6"
+  title: "Duc de Orléans"
+  dateOfBirth: "September 21, 1640"
+  age: 54
+- journalId: "j01_004"
+  influenceLevel: "6"
+  title: "Marquesse de Maintenon"
+  dateOfBirth: "November 27, 1635"
+  age: 59
+- journalId: "j01_005"
+  influenceLevel: "6"
+  title: "Marquis de Dangeau"
+  dateOfBirth: "September 21, 1638"
+  age: 56
+- journalId: "j01_006"
+  influenceLevel: "6"
+  title: ""
+  dateOfBirth: "August 2, 1674"
+  age: 21
+- journalId: "j01_007"
+  influenceLevel: "6"
+  title: "Marquis of Phélypeaux"
+  dateOfBirth: "March 29 1643"
+  age: 52
