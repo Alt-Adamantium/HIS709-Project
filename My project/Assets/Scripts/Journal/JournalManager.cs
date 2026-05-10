@@ -39,13 +39,12 @@ public class JournalManager : DataDependentManager
 
     public override void OnGameDataLoaded()
     {
-        // journalData = YamlUtils.LoadDatabase<List<JournalEntry>>(JOURNAL_DATA_PATH);
         journalData = GameManager.Instance.GetData<List<JournalEntry>>(JOURNAL_DATA_PATH);
         
-        // characterAttributesData = YamlUtils.LoadDatabase<List<CharacterAttributes>>(CHARACTER_ATTRIBTUES_PATH);
+        
         characterAttributesData = GameManager.Instance.GetData<List<CharacterAttributes>>(CHARACTER_ATTRIBTUES_PATH);
         var characterAttributes = characterAttributesData.ToDictionary(d => d.journalId, d => d);
-        // eventAttributesData = YamlUtils.LoadDatabase<List<EventAttributes>>(EVENT_ATTRIBUTES_PATH);
+        
         eventAttributesData = GameManager.Instance.GetData<List<EventAttributes>>(EVENT_ATTRIBUTES_PATH);
         var eventAttributes = eventAttributesData.ToDictionary(d => d.journalId, d => d);
         
@@ -70,37 +69,7 @@ public class JournalManager : DataDependentManager
             }
         }
     }
-    
-    // void Awake()
-    // {
-    //     journalData = YamlUtils.LoadDatabase<List<JournalEntry>>(JOURNAL_DATA_PATH);
-    //     characterAttributesData = YamlUtils.LoadDatabase<List<CharacterAttributes>>(CHARACTER_ATTRIBTUES_PATH);
-    //     var characterAttributes = characterAttributesData.ToDictionary(d => d.journalId, d => d);
-    //     eventAttributesData = YamlUtils.LoadDatabase<List<EventAttributes>>(EVENT_ATTRIBUTES_PATH);
-    //     var eventAttributes = eventAttributesData.ToDictionary(d => d.journalId, d => d);
-    //     
-    //     journalEntries = new List<JournalEntry>();
-    //     for (int i = 0; i < journalData.Count; i++)
-    //     {
-    //         var journalEntry = journalData[i];
-    //         if (journalEntry.entryType == JournalEntryType.Characters)
-    //         {
-    //             var characterEntry = new CharacterEntry(journalEntry, characterAttributes[journalEntry.entryId]);
-    //             journalEntries.Add(characterEntry);
-    //         } 
-    //         else if (journalEntry.entryType == JournalEntryType.Events)
-    //         {
-    //             var eventEntry = new EventEntry(journalEntry, eventAttributes[journalEntry.entryId]);
-    //             journalEntries.Add(eventEntry);
-    //         }
-    //         else
-    //         {
-    //             var conceptEntry = new ConceptEntry(journalEntry);
-    //             journalEntries.Add(conceptEntry);
-    //         }
-    //     }
-    //     
-    // }
+
 
     private void Start()
     {

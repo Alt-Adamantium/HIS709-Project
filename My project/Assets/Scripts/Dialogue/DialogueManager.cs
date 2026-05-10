@@ -25,8 +25,7 @@ public class DialogueManager : DataDependentManager
     private const string characterDataPath = "config/characters.yaml";
     private List<DialogueNode> dialogData;
     private List<CharacterData> characters;
-    [SerializeField] DialogueInitialisation dialogueInitialiser;
-
+    
     private Coroutine activeAutoAdvance;
     private DialogueNode currentDialogueNode;
     

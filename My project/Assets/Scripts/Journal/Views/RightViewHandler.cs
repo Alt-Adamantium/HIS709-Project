@@ -48,7 +48,6 @@ namespace Journal.Views
         
         public void ShowTableOfContents()
         {
-            Debug.Log("Show TOC");
             base.ClearViews();
             headerText.SetText("Table of Contents");
             tableOfContents.SetActive(true);
@@ -56,7 +55,6 @@ namespace Journal.Views
 
         private void HideTableOfContents()
         {
-            Debug.Log("Hide TOC");
             tableOfContents.SetActive(false);
         }
 

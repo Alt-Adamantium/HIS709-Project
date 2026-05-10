@@ -1,10 +1,8 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.EventSystems;
 
 public enum EventType
 {
@@ -18,71 +16,6 @@ public enum EventType
     End
 }
 
-public class DataLoader
-{
-    // Used by Journal
-    private const string JournalDataPath = "config/journal.yaml";
-    private const string CharacterAttributesPath = "config/character_attributes.yaml";
-    private const string EventAttributesPath = "config/event_attributes.yaml";
-
-    // Used by Dialogue
-    private const string DialogueDataPath = "config/dialogues.yaml";
-    private const string CharacterDataPath = "config/characters.yaml";
-    
-    // Used by Scene
-    private const string SceneDataPath = "config/scenes.yaml";
-    
-    
-    private const string NumericEventsPath = "config/numeric_events.yaml";
-    
-    
-    private static readonly Dictionary<string, Type> PathToTypeDictionary = new()
-    {
-        {JournalDataPath, typeof(List<JournalEntry>)},
-        {CharacterAttributesPath, typeof(List<CharacterAttributes>)},
-        {EventAttributesPath, typeof(List<EventAttributes>)},
-        {DialogueDataPath, typeof(List<DialogueNode>)},
-        {CharacterDataPath, typeof(List<CharacterData>)},
-        {SceneDataPath, typeof(List<Scene>)},
-        {NumericEventsPath, typeof(List<NumericEvent>)},
-    };
-
-    private readonly Dictionary<(string, Type), object> PathToDataDictionary = new ();
-    
-    public DataLoader()
-    {
-        
-    }
-
-    public IEnumerator LoadDataAsync()
-    {
-        foreach (var path in PathToTypeDictionary.Keys)
-        {
-            Type dataType = PathToTypeDictionary[path];
-
-            void OnDataLoaded(object o)
-            {
-                var key = (path, dataType);
-                PathToDataDictionary.TryAdd(key, o);
-            }
-
-            yield return YamlUtils.LoadDatabase(path, dataType, OnDataLoaded);
-        }
-    }
-
-    public T GetData<T>(string id)
-    {
-        var key = (id, PathToTypeDictionary[id]);
-        return (T)PathToDataDictionary[key];
-    }
-    
-}
-
-public abstract class DataDependentManager : MonoBehaviour
-{
-    public abstract void OnGameDataLoaded();
-}
-
 
 public class GameManager : MonoBehaviour
 {
@@ -90,8 +23,6 @@ public class GameManager : MonoBehaviour
     public GameSettings gameSettings;
     
     public static GameManager Instance { get; private set; }
-    
-    
     
     [SerializeField] SceneManager sceneManager;
     [SerializeField] DialogueManager dialogueManager;
@@ -175,32 +106,7 @@ public class GameManager : MonoBehaviour
         
         journalManager.UnlockJournal();
     }
-
-    public TransitionData OnSceneTriggered(Scene scene)
-    {
-        var triggers = scene.eventTriggers;
-        UnityAction onSceneTransition = () =>
-        {
-            sceneManager.UpdateSceneBackground(scene.backgroundImgSrc);
-        };
-        
-        UnityAction onSceneTransitioned = null;
-        triggers.ForEach(trigger => onSceneTransitioned += () =>
-        {
-            OnGameEventTriggered(trigger);
-        });
-        
-        
-        return new TransitionData(
-            scene.title,
-            "On Scene",
-            scene.backgroundImgSrc,
-            null,
-            onSceneTransition,
-            onSceneTransitioned
-        );
-    }
-
+    
     private void OnSceneEventTriggered(GameEventTrigger trigger)
     {
         var scene = sceneManager.GetScene(trigger.gameEventId);
