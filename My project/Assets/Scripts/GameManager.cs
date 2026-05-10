@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -17,12 +18,80 @@ public enum EventType
     End
 }
 
+public class DataLoader
+{
+    // Used by Journal
+    private const string JournalDataPath = "config/journal.yaml";
+    private const string CharacterAttributesPath = "config/character_attributes.yaml";
+    private const string EventAttributesPath = "config/event_attributes.yaml";
+
+    // Used by Dialogue
+    private const string DialogueDataPath = "config/dialogues.yaml";
+    private const string CharacterDataPath = "config/characters.yaml";
+    
+    // Used by Scene
+    private const string SceneDataPath = "config/scenes.yaml";
+    
+    
+    private const string NumericEventsPath = "config/numeric_events.yaml";
+    
+    
+    private static readonly Dictionary<string, Type> PathToTypeDictionary = new()
+    {
+        {JournalDataPath, typeof(List<JournalEntry>)},
+        {CharacterAttributesPath, typeof(List<CharacterAttributes>)},
+        {EventAttributesPath, typeof(List<EventAttributes>)},
+        {DialogueDataPath, typeof(List<DialogueNode>)},
+        {CharacterDataPath, typeof(List<CharacterData>)},
+        {SceneDataPath, typeof(List<Scene>)},
+        {NumericEventsPath, typeof(List<NumericEvent>)},
+    };
+
+    private readonly Dictionary<(string, Type), object> PathToDataDictionary = new ();
+    
+    public DataLoader()
+    {
+        
+    }
+
+    public IEnumerator LoadDataAsync()
+    {
+        foreach (var path in PathToTypeDictionary.Keys)
+        {
+            Type dataType = PathToTypeDictionary[path];
+
+            void OnDataLoaded(object o)
+            {
+                var key = (path, dataType);
+                PathToDataDictionary.TryAdd(key, o);
+            }
+
+            yield return YamlUtils.LoadDatabase(path, dataType, OnDataLoaded);
+        }
+    }
+
+    public T GetData<T>(string id)
+    {
+        var key = (id, PathToTypeDictionary[id]);
+        return (T)PathToDataDictionary[key];
+    }
+    
+}
+
+public abstract class DataDependentManager : MonoBehaviour
+{
+    public abstract void OnGameDataLoaded();
+}
+
+
 public class GameManager : MonoBehaviour
 {
     public GameState gameState;
     public GameSettings gameSettings;
     
     public static GameManager Instance { get; private set; }
+    
+    
     
     [SerializeField] SceneManager sceneManager;
     [SerializeField] DialogueManager dialogueManager;
@@ -37,7 +106,7 @@ public class GameManager : MonoBehaviour
     
     private const string NUMERIC_EVENTS_PATH = "config/numeric_events.yaml";
     private List<NumericEvent> numericEvents;
-    
+    private DataLoader dataLoader;
     
     private void Awake()
     {
@@ -45,13 +114,29 @@ public class GameManager : MonoBehaviour
         else Destroy(gameObject);
         
         gameState.Reset();
-        
-        numericEvents = YamlUtils.LoadDatabase<List<NumericEvent>>(NUMERIC_EVENTS_PATH);
+
+        dataLoader = new DataLoader();
+
     }
 
-
-    private void Start()
+    public T GetData<T>(string id)
     {
+        return dataLoader.GetData<T>(id);
+    }
+    
+    private IEnumerator Start()
+    {
+        yield return StartCoroutine(dataLoader.LoadDataAsync());
+        foreach (var manager in gameObject.GetComponentsInChildren<DataDependentManager>())
+        {
+            manager.OnGameDataLoaded();
+            Debug.Log($"Game Data loaded for {manager.GetType().Name}");
+        }
+        
+        
+        numericEvents = dataLoader.GetData<List<NumericEvent>>(NUMERIC_EVENTS_PATH);
+        
+        
         List<Scene> scenes = sceneManager.GetSceneData();
         List<DialogueNode> dialogueNodes = dialogueManager.DialogueNodes;
          

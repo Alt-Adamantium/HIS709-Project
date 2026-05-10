@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class SceneManager : MonoBehaviour
+public class SceneManager : DataDependentManager
 {
     [SerializeField] SceneTransitionHandler sceneTransitionHandler;
     
@@ -12,9 +12,9 @@ public class SceneManager : MonoBehaviour
     private List<Scene> sceneData;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    public override void OnGameDataLoaded()
     {
-        sceneData = YamlUtils.LoadDatabase<List<Scene>>(SCENE_DATA_PATH);
+        sceneData = GameManager.Instance.GetData<List<Scene>>(SCENE_DATA_PATH);
     }
 
     public List<Scene> GetSceneData()

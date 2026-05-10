@@ -13,7 +13,7 @@ public class CharacterData
     public string characterImgSrc;
 }
 
-public class DialogueManager : MonoBehaviour
+public class DialogueManager : DataDependentManager
 {
     public GameObject dialogueCanvas;
     
@@ -32,11 +32,13 @@ public class DialogueManager : MonoBehaviour
     
     
     public List<DialogueNode> DialogueNodes => dialogData;
-    
-    private void Awake()
+
+    public override void OnGameDataLoaded()
     {
-        dialogData = YamlUtils.LoadDatabase<List<DialogueNode>>(dialogueDataPath);
-        characters = YamlUtils.LoadDatabase<List<CharacterData>>(characterDataPath);
+        // dialogData = YamlUtils.LoadDatabase<List<DialogueNode>>(dialogueDataPath);
+        dialogData = GameManager.Instance.GetData<List<DialogueNode>>(dialogueDataPath);
+        // characters = YamlUtils.LoadDatabase<List<CharacterData>>(characterDataPath);
+        characters = GameManager.Instance.GetData<List<CharacterData>>(characterDataPath);
     }
 
     private void Start()

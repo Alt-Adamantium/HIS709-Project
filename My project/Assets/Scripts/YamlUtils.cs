@@ -1,10 +1,13 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Networking;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
+using Object = UnityEngine.Object;
 
 
 public class YamlUtils
@@ -45,27 +48,34 @@ public class YamlUtils
                 break;
         }
         
+        
         return deserializer.Deserialize<T>(data);
-        
-        T result = default;
-        // Path.Combine handles the slashes correctly for different OS
-        // string filePath = Path.Combine(Application.streamingAssetsPath, path);
-        // string yamlContent = File.ReadAllText(filePath);
-        TextAsset yaml = Resources.Load<TextAsset>(path);
-        string yamlContent = yaml.text;
-        
+    }
+    
+    public static IEnumerator LoadDatabase(string path, Type dataType, UnityAction<object> onComplete)
+    {
+        string filePath = Path.Combine(Application.streamingAssetsPath, path);
 
-        result = deserializer.Deserialize<T>(yamlContent);
-        Debug.Log($"Versailles data from path {path} loaded successfully.");
-        // if (File.Exists(filePath))
-        // {
-        //
-        // }
-        // else
-        // {
-        //     Debug.LogError($"YAML file not found at {filePath}");
-        // }
-        return result;
+        string data = "";
+        switch (Application.platform)
+        {
+            case (RuntimePlatform.WebGLPlayer):
+
+                void OnComplete(string s)
+                {
+                    data = s;
+                }
+                yield return YamlWebRequest(filePath, OnComplete);
+                break;
+            case (RuntimePlatform.WindowsEditor):
+                data = File.ReadAllText(filePath);
+                break;
+            default:
+                data = File.ReadAllText(filePath);
+                break;
+        }
+        onComplete?.Invoke(deserializer.Deserialize(data, dataType));
+        // yield return deserializer.Deserialize(data, dataType);
     }
     
     private static IEnumerator YamlWebRequest(string fileName, CoroutineRunner runner, UnityAction<string> onComplete)
@@ -89,5 +99,27 @@ public class YamlUtils
         
         Object.Destroy(runner.gameObject);
     }
+    
+    private static IEnumerator YamlWebRequest(string fileName, UnityAction<string> onComplete)
+    {
+        using (UnityWebRequest request = UnityWebRequest.Get(fileName))
+        {
+            yield return request.SendWebRequest();
+
+            if (request.result is UnityWebRequest.Result.ConnectionError or UnityWebRequest.Result.ProtocolError)
+            {
+                Debug.LogError($"Error loading YAML: {request.error}");
+                onComplete?.Invoke(null);
+            }
+            else
+            {
+                string yamlContent = request.downloadHandler.text;
+                Debug.Log("YAML successfully loaded: \n" + yamlContent);
+                onComplete?.Invoke(yamlContent);
+            }
+        }
+        
+    }
+
     
 }
