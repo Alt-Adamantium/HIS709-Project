@@ -417,7 +417,9 @@ PlayerSettings:
   openGLRequireES31AEP: 0
   openGLRequireES32: 0
   m_TemplateCustomTags:
+    Demo: 
     HIDE_FULL_SCREEN_BUTTON: 
+    HIS709: 
   mobileMTRendering:
     Android: 1
     iPhone: 1

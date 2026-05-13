@@ -550,7 +550,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Today, the twenty-fifth day of September, sixteen hundred and ninety-five,
+  m_text: 'Today, the twenty-fifth day of August, sixteen hundred and ninety-five,
     the King, being at Versailles, wishing good fortune on the noble recipient. By
     the grace of God, His Majesty has premitted the recipient to attend a court function
     on the first day of September. Inasmuch the said nobleman may require this document
@@ -6111,9 +6111,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 1695874425}
     m_Modifications:
     - target: {fileID: 3232966247329535759, guid: 46fff40111f85f04fb237b7b3205dea2, type: 3}
+      propertyPath: m_fontSize
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3232966247329535759, guid: 46fff40111f85f04fb237b7b3205dea2, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: e576e6c69625b414bb15ca534bf79235, type: 2}
+    - target: {fileID: 3232966247329535759, guid: 46fff40111f85f04fb237b7b3205dea2, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 3232966247329535759, guid: 46fff40111f85f04fb237b7b3205dea2, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -6682,7 +6690,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 840117135}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 761052032}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: PlayOneShot
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 6dce43160d02a154086c8069bde57a51, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &840117135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14153,7 +14173,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1354528214}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -14441,7 +14461,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1986982291}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 761052032}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: PlayOneShot
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 6dce43160d02a154086c8069bde57a51, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1986982291
 MonoBehaviour:
   m_ObjectHideFlags: 0
