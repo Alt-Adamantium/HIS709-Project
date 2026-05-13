@@ -146,10 +146,10 @@ public class GameManager : MonoBehaviour
         journalManager.UpdateJournal(trigger.gameEventId);
     }
 
-    private void OnDialogueEventTriggered(GameEventTrigger trigger)
+    private IEnumerator OnDialogueEventTriggered(GameEventTrigger trigger)
     {
         var event_id = CheckTriggerConditions(trigger);
-        dialogueManager.StartDialogue(event_id);
+        yield return StartCoroutine(dialogueManager.StartDialogue(event_id));
     }
 
     public bool ResourceConditionMet(ResourceRequirement requirement)
@@ -238,7 +238,7 @@ public class GameManager : MonoBehaviour
                 OnJournalEventTriggered(trigger);
                 break;
             case EventType.Dialogue:
-                OnDialogueEventTriggered(trigger);
+                StartCoroutine(OnDialogueEventTriggered(trigger));
                 break;
             case EventType.Influence:
                 OnInfluenceEventTriggered(trigger);                

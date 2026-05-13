@@ -32,6 +32,12 @@ public class ResponseHandler
         gameObject.SetActive(true);
     }
     
+    public void SetUp(UnityAction onclickAction)
+    {
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(onclickAction);
+        gameObject.SetActive(true);
+    }
     
     
 }

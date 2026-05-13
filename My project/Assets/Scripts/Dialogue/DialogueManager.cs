@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Events;
 
 [System.Serializable]
 public class CharacterData
@@ -19,7 +20,7 @@ public class DialogueManager : DataDependentManager
     
     private DialogueResponse dialogueResponse;
     private DialogueDisplay dialogueDisplay;
-    private DialogueCharacterProfile characterProfile;
+
     
     private const string dialogueDataPath = "config/dialogues.yaml";
     private const string characterDataPath = "config/characters.yaml";
@@ -31,12 +32,11 @@ public class DialogueManager : DataDependentManager
     
     
     public List<DialogueNode> DialogueNodes => dialogData;
-
+    public List<CharacterData> Characters => characters;
+    
     public override void OnGameDataLoaded()
     {
-        // dialogData = YamlUtils.LoadDatabase<List<DialogueNode>>(dialogueDataPath);
         dialogData = GameManager.Instance.GetData<List<DialogueNode>>(dialogueDataPath);
-        // characters = YamlUtils.LoadDatabase<List<CharacterData>>(characterDataPath);
         characters = GameManager.Instance.GetData<List<CharacterData>>(characterDataPath);
     }
 
@@ -44,26 +44,27 @@ public class DialogueManager : DataDependentManager
     {
         dialogueResponse = GetComponent<DialogueResponse>();
         dialogueDisplay = GetComponent<DialogueDisplay>();
-        characterProfile = GetComponent<DialogueCharacterProfile>();
+        
     }
 
-    public void StartDialogue(string id)
+    public IEnumerator StartDialogue(string id)
     {
+        dialogueDisplay.ClearMessageLog();
         dialogueCanvas.SetActive(true);
-        UpdateDialogue(id);
+        yield return StartCoroutine(UpdateDialogue(id));
     }
 
-    private void UpdateDialogue(string nodeID, string responseID)
+    private IEnumerator UpdateDialogue(string nodeID, string responseID)
     {
         var response = currentDialogueNode?.responses?.Find(r => r.id == responseID);
         if (response != null)
         {
             GetResponseTriggers(response).ForEach(t => GameManager.Instance.OnGameEventTriggered(t));
         }
-        UpdateDialogue(nodeID);
+        yield return StartCoroutine(UpdateDialogue(nodeID));
     }
     
-    private void UpdateDialogue(string nodeID)
+    private IEnumerator UpdateDialogue(string nodeID)
     {
         dialogueResponse.Clear();
         if (currentDialogueNode is { triggersGameEvents: {Count: > 0} } ) 
@@ -76,53 +77,33 @@ public class DialogueManager : DataDependentManager
                 currentDialogueNode.triggersGameEvents.ForEach(t => GameManager.Instance.OnGameEventTriggered(t));
             }
             EndDialogue();
-            return;
+            yield return null;
         }
-
-        currentDialogueNode = dialogData.FirstOrDefault(n => n.id == nodeID);
- 
-        if (currentDialogueNode.IsChained)
+        else
         {
-            // dialogueDisplay.SetDialogueText(node.text);
-            if (currentDialogueNode.autoAdvanceDelay.HasValue)
+            currentDialogueNode = dialogData.FirstOrDefault(n => n.id == nodeID);
+
+            if (currentDialogueNode.IsChained && currentDialogueNode.autoAdvanceDelay is { } displayCutoff)
             {
                 if (activeAutoAdvance != null)
                 {
                     StopCoroutine(activeAutoAdvance);
                     activeAutoAdvance = null;
                 }
-                UpdateCharacterFromNode(currentDialogueNode);
-                dialogueDisplay.SetDialogueText(currentDialogueNode.text);
-                activeAutoAdvance = StartCoroutine(WaitAndAdvance(currentDialogueNode.autoAdvanceDelay.Value, currentDialogueNode.nextNodeId));    
+                yield return StartCoroutine(WaitAndAdvance(displayCutoff, currentDialogueNode.nextNodeId));
             }
             else
             {
-                dialogueDisplay.SetNextButton(() =>
-                {
-                    UpdateDialogue(currentDialogueNode.nextNodeId);
-                });    
+                yield return StartCoroutine(SetUI(currentDialogueNode));
             }
-            
-        }
-        else
-        {
-            SetUI(currentDialogueNode);
         }
     }
     
-    private void SetUI(DialogueNode node)
+    private IEnumerator SetUI(DialogueNode node)
     {
-        UpdateCharacterFromNode(node);
-        dialogueDisplay.SetDialogueText(node.text);
+        yield return StartCoroutine(dialogueDisplay.DisplayMessage(node, 2f, true));
         ConfigureResponses(node);
     }
-
-    private void UpdateCharacterFromNode(DialogueNode node)
-    {
-        var character = characters.FirstOrDefault(c => c.id == node.characterId);
-        characterProfile.UpdateProfile(character.name, character.characterImgSrc);
-    }
-    
 
     private void ConfigureResponses(DialogueNode node)
     {
@@ -158,7 +139,7 @@ public class DialogueManager : DataDependentManager
                         else
                         {
                             Debug.Log("Conversation continued");
-                            UpdateDialogue(nextNodeId, responseID);
+                            StartCoroutine(UpdateDialogue(nextNodeId, responseID));
                         
                         }
                     });
@@ -210,8 +191,9 @@ public class DialogueManager : DataDependentManager
     
     private IEnumerator WaitAndAdvance(float delay, string nextID)
     {
+        yield return StartCoroutine(dialogueDisplay.DisplayMessage(currentDialogueNode, delay, false));
         yield return new WaitForSeconds(delay);
-        UpdateDialogue(nextID);
+        yield return UpdateDialogue(nextID);
     }
     
 }

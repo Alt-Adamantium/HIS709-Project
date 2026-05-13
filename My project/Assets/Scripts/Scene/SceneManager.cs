@@ -31,12 +31,6 @@ public class SceneManager : DataDependentManager
     {
         sceneBackground.sprite = Resources.Load<Sprite>(sourceImg);
     }
-    
-    public void TransitionToScene(string id)
-    {
-        Scene scene = sceneData.Find(x => x.id == id);
-        scene.eventTriggers.ForEach(trigger => GameManager.Instance.OnGameEventTriggered(trigger));
-    }
 
     public void TransitionToScene(TransitionData transitionData)
     {

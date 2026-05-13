@@ -23,13 +23,7 @@ public class Response
     public bool HasTriggers => triggersGameEvents is { Count: > 0 };
         
 }
-//
-// [System.Serializable]
-// public class DialogueRequirement
-// {
-//     public string requirementType;
-//     public string requirementId;
-// }
+
 
 public enum ResourceRequirementType
 {
